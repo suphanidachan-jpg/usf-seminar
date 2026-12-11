@@ -1,0 +1,167 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== shared base for all USF variants (brand tokens, icons, motion, form, faq) ===== */
+.usf{--navy:#00274E;--deep:#001B36;--n70:#4D6883;--n40:#99A9B8;--n15:#D9DFE4;--lbg:#E8EDF5;--warm:#F7F7F5;
+  --ink:var(--navy);--text:#1F2937;--mute:#4b5565;--line:var(--n15);--card:#fff;--acc:var(--navy);--on-acc:#fff;--soft:var(--lbg);
+  --ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);
+  font:17px/1.7 "Prompt","Poppins",system-ui,sans-serif;color:var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased;interpolate-size:allow-keywords}
+.usf *{box-sizing:border-box;min-width:0}
+.usf img,.usf video{max-width:100%;display:block}
+.usf img{height:auto}
+.usf h1,.usf h2,.usf h3{margin:0;color:var(--ink);text-wrap:balance;letter-spacing:0}
+.usf p{margin:0 0 16px}
+.usf .en{font-family:"Poppins",sans-serif}
+.usf .wrap{max-width:1180px;margin:0 auto}
+.usf .band{padding:clamp(64px,9vw,128px) max(6vw,20px)}
+.usf .logo{display:block;width:190px;height:46px}
+.usf .ph{white-space:nowrap} /* keep Thai phrases whole: no break inside ความ|สำเร็จ */
+@media(max-width:360px){.usf .ph{white-space:normal}}
+
+/* icons: drawn on when seen, each one moves its own way on hover/focus */
+.usf .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.usf .icbox{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .usf svg.ic[data-i] :is(path,circle,rect){stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease-io) calc(var(--k,0)*110ms + var(--icd,0ms)),stroke-opacity .2s}
+  .usf svg.ic[data-i]:not(.on){stroke-opacity:0}
+  .usf svg.ic.on :is(path,circle,rect){stroke-dashoffset:0}
+  .usf svg.ic{transition:transform .6s var(--ease)}
+  .usf svg.ic .k{transform-box:fill-box;transform-origin:center;transition:transform .7s var(--ease)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic{transform:scale(1.08)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic:is([data-i=clock],[data-i=timer]) .k{transform:rotate(360deg);transition-duration:1.1s}
+  .usf svg.ic[data-i=clock] .k{transform-box:view-box;transform-origin:12px 12px}
+  .usf svg.ic[data-i=timer] .k{transform-box:view-box;transform-origin:12px 14px}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=cal] .k{transform:translateY(-2.5px)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=pin]{transform:translateY(-3px)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=pin] .k{transform:scale(1.35)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=gift] .k{transform:translate(-1px,-3px) rotate(-9deg)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=target] .k{transform:scale(1.9)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=repeat]{transform:rotate(180deg)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic:is([data-i=chat],[data-i=users]) .k{transform:translateX(2.5px)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic:is([data-i=award],[data-i=book]) .k{transform:rotate(9deg)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=brief] .k{transform:translateY(-2.5px)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=grad] .k{transform:translateY(-2px) rotate(-10deg)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=heart]{transform:scale(1.2)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=ticket]{transform:rotate(-12deg) scale(1.05)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=arrow]{transform:translateX(5px)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic[data-i=left]{transform:translateX(-5px)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic:is([data-i=play],[data-i=vol]) .k{transform:scale(1.25)}
+  .usf :is(a,button,label,li,article,summary,.hg):is(:hover,:focus-visible) svg.ic:is([data-i=check],[data-i=trend],[data-i=lead]) .k{animation:usfDraw .9s var(--ease-io)}
+  @keyframes usfDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+
+/* buttons */
+.usf .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 32px;border:0;border-radius:999px;
+  background:var(--acc);color:var(--on-acc);font:600 17px/1.3 "Prompt",sans-serif;text-decoration:none;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .3s}
+.usf .btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1s var(--ease)}
+.usf .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px color-mix(in srgb,var(--acc) 70%,transparent)}
+.usf .btn:hover::after{transform:translateX(120%)}
+.usf .btn:active{transform:translateY(0) scale(.98)}
+.usf .btn:disabled{opacity:.6;cursor:progress}
+.usf .btn .ic{width:20px;height:20px}
+.usf .btn.light{--acc:#fff;--on-acc:var(--navy)}
+.usf :is(a,button,summary,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--n40);outline-offset:3px}
+
+/* reveal system (only when JS runs and motion is welcome) */
+@media (prefers-reduced-motion:no-preference){
+  .usf.js [data-r]{transition:opacity .9s var(--ease),transform 1.1s var(--ease),clip-path 1.3s var(--ease);transition-delay:var(--d,0ms)}
+  .usf.js [data-r]:not(.in){opacity:0;transform:translateY(28px)}
+  .usf.js [data-r=mask]{clip-path:inset(-30% -6% -30% -6%)}
+  .usf.js [data-r=mask]:not(.in){opacity:1;transform:translateY(.45em);clip-path:inset(0 -6% 100% -6%)}
+  .usf.js [data-r=wipe]{clip-path:inset(0 0 0 0 round var(--rad,0px))}
+  .usf.js [data-r=wipe]:not(.in){opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--rad,0px))}
+  .usf.js [data-r=wipe] :is(img,video){transition:transform 1.8s var(--ease);transition-delay:var(--d,0ms)}
+  .usf.js [data-r=wipe]:not(.in) :is(img,video){transform:scale(1.18)}
+  .usf.js [data-r=fade]:not(.in){transform:none}
+  .usf.js [data-r=stagger]:not(.in){opacity:1;transform:none}
+  .usf.js [data-r=stagger]>*{transition:opacity .8s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0ms) + var(--i,0)*80ms)}
+  .usf.js [data-r=stagger]:not(.in)>*{opacity:0;transform:translateY(26px)}
+}
+
+/* self-check list (pains) */
+.usf .pains{display:grid;gap:10px;margin:0;padding:0}
+.usf .pain{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;cursor:pointer;
+  transition:border-color .4s var(--ease),background .4s var(--ease),transform .5s var(--ease)}
+.usf .pain:hover{transform:translateX(4px)}
+.usf .pain input{position:absolute;opacity:0;width:1px;height:1px}
+.usf .pain .box{width:26px;height:26px;border:2px solid var(--n40);border-radius:8px;flex:none;margin-top:1px;display:grid;place-items:center;transition:background .35s var(--ease),border-color .35s}
+.usf .pain .box svg{width:16px;height:16px;fill:none;stroke:var(--on-acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease-io)}
+.usf .pain:has(input:checked) .box{background:var(--acc);border-color:var(--acc)}
+.usf .pain:has(input:checked) .box svg{stroke-dashoffset:0}
+.usf .pain:has(input:focus-visible){outline:3px solid var(--n40);outline-offset:2px}
+.usf .pain:has(input:checked){border-color:var(--acc)}
+.usf .pain b{display:block;color:var(--ink);font-weight:500;line-height:1.45}
+.usf .pain small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.usf .tally{margin-top:16px;padding:16px 20px;border-radius:16px;background:var(--acc);color:var(--on-acc);font-size:16px;display:none}
+.usf .tally.on{display:block;animation:usfRise .7s var(--ease)}
+.usf .tally a{color:inherit;font-weight:600}
+
+/* audience */
+.usf .who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.usf .who li{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .6s var(--ease),border-color .4s}
+.usf .who li:hover{transform:translateY(-4px);border-color:var(--n40)}
+.usf .who b{display:block;color:var(--ink);font-weight:600;line-height:1.4}
+.usf .who span span{font-size:15px;color:var(--mute);line-height:1.5}
+
+/* countdown */
+.usf [data-usf-count]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.usf [data-usf-count] div{border-radius:12px;padding:8px 4px;text-align:center;background:var(--soft);overflow:hidden}
+.usf [data-usf-count] b{display:block;font:600 24px/1.2 "Poppins",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.usf [data-usf-count] span{font-size:12px;color:var(--mute)}
+
+/* register form */
+.usf .formbox{max-width:620px;margin:0 auto;background:#fff;color:#1F2937;border-radius:28px;padding:clamp(26px,4vw,44px);box-shadow:0 30px 80px -40px rgba(0,39,78,.45)}
+.usf .formbox h2{color:var(--navy)}
+.usf .uf{margin-bottom:14px}
+.usf .uf label{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.usf .uf input,.usf .uf textarea{width:100%;min-height:50px;padding:12px 15px;border:1px solid var(--n15);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#1F2937;
+  transition:border-color .3s,box-shadow .4s var(--ease)}
+.usf .uf textarea{min-height:64px;resize:vertical}
+.usf .uf input:focus,.usf .uf textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(0,39,78,.12)}
+.usf .rq{color:#b70000}
+.usf .uf-chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;cursor:pointer;font-size:14px;color:#1F2937;line-height:1.5}
+.usf .uf-chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:#00274E}
+.usf .uf-err{color:#b70000;font-size:14px;margin:8px 0;display:none}
+.usf .uf-err.on{display:block;animation:usfShake .5s var(--ease)}
+.usf .amt{font:600 clamp(40px,5vw,54px)/1.1 "Poppins",sans-serif;color:var(--navy);white-space:nowrap}
+.usf .amt small{font:500 20px "Prompt",sans-serif}
+.usf #usf-pay-panel{background:#fff;border:1px solid var(--n15);border-radius:18px;padding:24px 20px}
+.usf #usf-pay-panel .btn,.usf #usf-check,.usf #usf-done .btn{width:100%;--acc:var(--navy);--on-acc:#fff}
+.usf #usf-done .btn{--acc:#06C755}
+.usf .back{width:100%;margin-top:10px;background:none;border:0;color:var(--n70);font:inherit;cursor:pointer;text-decoration:underline}
+.usf .done-mark{width:76px;height:76px;border-radius:50%;background:#e8f7ee;display:grid;place-items:center;margin:0 auto 16px;color:#06C755}
+.usf .done-mark .ic{width:40px;height:40px;stroke-width:2.4}
+@media (prefers-reduced-motion:no-preference){
+  .usf :is(#usfForm,#usf-pay-panel,#usf-done,#usf-tax):not([hidden]){animation:usfRise .7s var(--ease)}
+}
+@keyframes usfRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes usfShake{0%,100%{transform:none}25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+
+/* faq */
+.usf details{border-bottom:1px solid var(--line)}
+.usf summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;min-height:60px;font-weight:500;color:var(--ink);font-size:18px}
+.usf summary::-webkit-details-marker{display:none}
+.usf summary .ic{transition:transform .6s var(--ease);color:var(--n70)}
+.usf details[open] summary .ic{transform:rotate(135deg)}
+.usf details::details-content{block-size:0;overflow:hidden;transition:block-size .6s var(--ease),content-visibility .6s allow-discrete}
+.usf details[open]::details-content{block-size:auto}
+.usf details p{padding:0 4px 22px;margin:0;color:var(--mute)}
+
+/* clip captions + sound toggle */
+.usf .cue .th,.usf .cue .en{display:block}
+.usf .sound{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border-radius:999px;border:0;background:rgba(0,27,54,.72);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 14px "Prompt",sans-serif;cursor:pointer;transition:background .3s}
+.usf .sound:hover{background:rgba(0,27,54,.92)}
+.usf .sound .ic{width:20px;height:20px}
+.usf .sound[aria-pressed=false] .when-sound,.usf .sound[aria-pressed=true] .when-muted{display:none}
+
+/* sticky mobile bar */
+.usf .sticky{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:#fff;border-radius:20px;padding:10px 10px 10px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 18px 50px -12px rgba(0,27,54,.45);transform:translateY(140%);transition:transform .7s var(--ease)}
+.usf .sticky.show{transform:none}
+.usf .sticky small{font-size:14px;line-height:1.35;color:#4b5565}
+.usf .sticky small b{color:var(--navy);font-weight:600}
+.usf .sticky .btn{min-height:48px;padding:10px 22px;font-size:16px;--acc:var(--navy);--on-acc:#fff}
+@media(max-width:860px){.usf .sticky{display:flex}.usf .who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.usf{font-size:16px}.usf .who{grid-template-columns:1fr}.usf .btn{width:100%}}
+</style>

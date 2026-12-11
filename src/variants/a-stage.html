@@ -1,0 +1,361 @@
+<!--@media arrival message handover dinner1 dinner2 broadcast books memorial l1 l2 l3 l4 l5 l6 l7-->
+<!-- ===== USF Sales Page · Variant A "The Stage" · วางทั้งก้อนใน Custom HTML/Javascript element
+  IDEA: ห้องสัมมนาที่ไฟเพิ่งเปิด สปอตไลต์ฉายลงบนฟุตเทจจริงตอนอาจารย์ไบรอันเดินเข้าห้องและทั้งห้องลุกขึ้นปรบมือ
+  สีกรมท่าลึกของแบรนด์เป็นพื้นทั้งหน้า ตัวหนังสือบาง ใหญ่ สงบ แบบงานระลึกถึง
+  จุดเด่น: สปอตไลต์เปิดฉากตอนโหลด + สมการ 4 ตัวที่สว่างขึ้นทีละตัวตามการเลื่อน -->
+<!--@include _base.html-->
+<style>
+.usf.va{--ink:#fff;--text:#C9D4E2;--mute:#93A5BB;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.035);--acc:#fff;--on-acc:#00274E;--soft:rgba(255,255,255,.08);
+  background:var(--deep);color:var(--text)}
+.usf.va .light{--ink:var(--navy);--text:#1F2937;--mute:#4b5565;--line:var(--n15);--card:#fff;--acc:var(--navy);--on-acc:#fff;--soft:var(--lbg);background:var(--warm);color:var(--text)}
+.usf.va h2{font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.25}
+.usf.va .lead{color:var(--mute);font-size:18px;max-width:560px;margin-top:20px}
+.usf.va .icbox{color:#fff}
+
+/* hero: spotlight opens on the real ovation footage */
+.usf.va .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:30px max(6vw,20px) 34px;overflow:hidden;isolation:isolate}
+.usf.va .hero-media{position:absolute;inset:0;z-index:-1;background:var(--navy)}
+.usf.va .hero-media video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);mix-blend-mode:luminosity;opacity:.8}
+.usf.va .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--deep) 4%,rgba(0,27,54,.72) 40%,rgba(0,27,54,.3) 72%,rgba(0,27,54,.62))}
+@media (prefers-reduced-motion:no-preference){.usf.va .hero-media{animation:vaSpot 2.6s var(--ease) .15s both}}
+@keyframes vaSpot{from{clip-path:circle(0% at 50% 36%)}to{clip-path:circle(125% at 50% 36%)}}
+.usf.va .hero .logo{position:absolute;top:30px;left:max(6vw,20px);color:#fff}
+.usf.va .hero-cap{position:absolute;top:36px;right:max(6vw,20px);max-width:270px;margin:0;font-size:13px;line-height:1.5;color:var(--n40);text-align:right}
+.usf.va .hero-copy{max-width:1000px;padding-top:110px}
+.usf.va .kick{font:500 15px/1.5 "Poppins","Prompt",sans-serif;color:var(--text);margin-bottom:16px}
+.usf.va h1{font-weight:300;font-size:clamp(32px,6.2vw,88px);line-height:1.16}
+.usf.va .sub{font-size:clamp(17px,1.6vw,20px);max-width:640px;margin:24px 0 30px}
+.usf.va .sub b{color:#fff;font-weight:500}
+.usf.va .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.usf.va .seat{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.usf.va .seat b{color:#fff;font:600 17px "Poppins",sans-serif}
+.usf.va .facts{list-style:none;margin:52px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.usf.va .facts li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--mute)}
+.usf.va .facts b{display:block;color:#fff;font-weight:500;font-size:16px}
+.usf.va .facts .ic{color:var(--n40);margin-top:2px}
+
+/* Brian's own words */
+.usf.va .msg{text-align:center}
+.usf.va .msg h2{margin-bottom:clamp(28px,4vw,48px)}
+.usf.va .letterbox{position:relative;margin:0 auto;max-width:1100px;aspect-ratio:960/316;--rad:22px;border-radius:22px;overflow:hidden;background:#000}
+.usf.va .letterbox video{width:100%;height:100%;object-fit:cover}
+.usf.va .cue{margin:28px auto 0;min-height:4.6em}
+.usf.va .cue .th{font-size:clamp(24px,3vw,40px);font-weight:300;color:#fff;line-height:1.3}
+.usf.va .cue .en{font:400 15px "Poppins",sans-serif;color:var(--n40);margin-top:6px}
+.usf.va .msg-note{max-width:560px;margin:18px auto 0;color:var(--mute)}
+
+/* self-check */
+.usf.va .two{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:start}
+
+/* the equation builds itself as the pillars scroll past */
+.usf.va .eq-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,6vw,90px);align-items:start}
+.usf.va .eq-side{position:sticky;top:8vh}
+.usf.va .eq{list-style:none;margin:38px 0 0;padding:0;font:300 clamp(36px,4.6vw,68px)/1.06 "Poppins",sans-serif}
+.usf.va .eq li{display:flex;align-items:baseline;gap:.25em;color:rgba(255,255,255,.16);transition:color .9s var(--ease),transform .9s var(--ease)}
+.usf.va .eq i{font-style:normal;display:inline-block;width:.6em;color:var(--n70);transition:transform .9s var(--ease)}
+.usf.va .eq li.on{color:#fff}
+.usf.va .eq li.now{transform:translateX(.22em)}
+.usf.va .eq li.now i{transform:rotate(180deg)}
+.usf.va .eq .eq-res{margin-top:.12em;color:rgba(255,255,255,.1)}
+.usf.va .eq.done .eq-res{color:var(--n40)}
+.usf.va .eq-panels{display:grid;gap:22px;padding:6vh 0 12vh}
+.usf.va .pl{min-height:56vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px);border-radius:24px;background:var(--card);border:1px solid var(--line);transition:border-color .6s}
+.usf.va .pl.now{border-color:rgba(255,255,255,.34)}
+.usf.va .pl-term{display:none}
+.usf.va .pl-en{display:block;font:500 15px "Poppins",sans-serif;color:var(--n40);margin:22px 0 4px}
+.usf.va .pl h3{color:#fff;font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.35;margin-bottom:16px}
+.usf.va .pl ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--text)}
+.usf.va .pl li{position:relative;padding-left:22px}
+.usf.va .pl li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--n40)}
+
+/* 15 years, one rail */
+.usf.va .tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.usf.va .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,31%);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;overscroll-behavior-x:contain}
+.usf.va .rail::-webkit-scrollbar{display:none}
+.usf.va .tl-i{scroll-snap-align:start}
+.usf.va .tl-i figure,.usf.va .tl-big{margin:0 0 18px;aspect-ratio:4/3;border-radius:18px;--rad:18px;overflow:hidden;background:var(--navy)}
+.usf.va .tl-i img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:luminosity}
+.usf.va .tl-big{display:grid;place-items:center;padding:20px;text-align:center;background:transparent;border:1px solid var(--line);font:300 clamp(30px,3vw,46px)/1.15 "Prompt",sans-serif;color:#fff}
+.usf.va .tl-tag{font:500 14px "Poppins",sans-serif;color:var(--n40)}
+.usf.va .tl-i h3{color:#fff;font-weight:500;font-size:20px;line-height:1.4;margin:4px 0 8px}
+.usf.va .tl-i p{font-size:15px;line-height:1.6;color:var(--mute);margin:0}
+.usf.va .rail-nav{display:flex;gap:10px}
+.usf.va .rbtn{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .4s,border-color .4s}
+.usf.va .rbtn:hover{background:rgba(255,255,255,.08);border-color:var(--n40)}
+.usf.va .rail-bar{height:2px;background:var(--line);margin-top:30px;overflow:hidden}
+.usf.va .rail-bar i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(var(--p,.12));transition:transform .5s var(--ease)}
+
+/* off stage: the two dinner photographs */
+.usf.va .off-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
+.usf.va .off-photos{position:relative;aspect-ratio:1/1.02}
+.usf.va .off-photos figure{position:absolute;margin:0;border-radius:20px;--rad:20px;overflow:hidden;background:var(--navy)}
+.usf.va .off-photos .p1{left:0;top:0;width:80%}
+.usf.va .off-photos .p2{right:0;bottom:0;width:60%;box-shadow:0 40px 70px -30px #000}
+.usf.va .off-photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .usf.va .off-photos .p2{animation:vaPar linear both;animation-timeline:view()}}}
+@keyframes vaPar{from{translate:0 70px}to{translate:0 -70px}}
+.usf.va blockquote{margin:0 0 24px;font-size:clamp(24px,2.6vw,34px);line-height:1.45;font-weight:300;color:#fff}
+.usf.va cite{display:block;font:500 15px "Poppins",sans-serif;font-style:normal;color:var(--n40);margin-top:12px}
+.usf.va .creds{list-style:none;margin:28px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:16px}
+.usf.va .creds li{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.5}
+.usf.va .creds b{display:block;color:#fff;font-weight:500;font-size:16px}
+
+/* seven lessons, one at a time */
+.usf.va .ls{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center;margin-top:44px}
+.usf.va .ls-img{position:relative;aspect-ratio:900/560;border-radius:22px;overflow:hidden;background:var(--navy)}
+.usf.va .ls-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.1s var(--ease),transform 1.8s var(--ease)}
+.usf.va .ls-img img.on{opacity:1;transform:none}
+.usf.va .ls-no{font:500 14px "Poppins",sans-serif;color:var(--n40)}
+.usf.va .ls blockquote{margin:14px 0 30px;min-height:8.5em}
+.usf.va .ls blockquote .en{font:300 clamp(28px,3.2vw,46px)/1.2 "Poppins",sans-serif;color:#fff;margin:0 0 14px}
+.usf.va .ls blockquote .th{font-size:18px;color:var(--mute);margin:0}
+
+/* offer */
+.usf.va .offer{display:grid;grid-template-columns:1.1fr 1fr .95fr;gap:22px;margin-top:44px}
+.usf.va .handover{position:relative;margin:0;min-height:360px;border-radius:22px;--rad:22px;overflow:hidden;background:#000}
+.usf.va .handover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.usf.va .handover figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 18px 16px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,12,26,.85))}
+.usf.va .inc{padding:clamp(22px,3vw,34px);border-radius:22px;border:1px solid var(--line)}
+.usf.va .inc h3{color:#fff;font-size:20px;font-weight:500;margin-bottom:18px}
+.usf.va .inc ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.usf.va .inc li{display:flex;gap:12px;font-size:15.5px;line-height:1.5}
+.usf.va .inc li .ic{color:var(--n40)}
+.usf.va .inc b{color:#fff;font-weight:500}
+.usf.va .pricebox{--ink:var(--navy);--mute:#4b5565;--soft:var(--lbg);--acc:var(--navy);--on-acc:#fff;background:#fff;color:#1F2937;border-radius:22px;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.usf.va .pricebox .lbl{font-size:15px;color:#4b5565}
+.usf.va .pricebox .btn{width:100%}
+.usf.va .bonus{display:flex;gap:10px;align-items:center;background:var(--lbg);border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 16px;color:var(--navy)}
+.usf.va .seats{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy);font-weight:500;margin:14px 0 12px}
+
+.usf.va .faqwrap{max-width:820px}
+.usf.va footer{padding:44px max(6vw,20px);font-size:15px;color:var(--mute)}
+.usf.va footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.usf.va footer a{color:#fff}
+
+@media(max-width:1020px){.usf.va .offer{grid-template-columns:1fr 1fr}.usf.va .handover{grid-column:1/-1}}
+@media(max-width:860px){
+  .usf.va .two,.usf.va .eq-grid,.usf.va .off-grid,.usf.va .ls{grid-template-columns:1fr}
+  .usf.va .eq-side{position:static}
+  .usf.va .eq{display:flex;flex-wrap:wrap;gap:0 .4em;font-size:clamp(30px,8vw,44px)}
+  .usf.va .eq li{color:#fff}.usf.va .eq .eq-res{color:var(--n40)}
+  .usf.va .pl{min-height:0}.usf.va .pl-term{display:block;font:300 34px "Poppins",sans-serif;color:#fff;margin-bottom:14px}
+  .usf.va .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .usf.va .hero-cap{position:static;order:2;text-align:left;max-width:none;margin-top:18px}.usf.va .facts{order:1}
+  .usf.va .rail{grid-auto-columns:82%}
+  .usf.va footer{padding-bottom:110px}
+}
+@media(max-width:600px){.usf.va .offer{grid-template-columns:1fr}.usf.va .handover{min-height:240px}.usf.va .ls blockquote{min-height:0}}
+</style>
+<div class="usf va">
+<script>document.currentScript.parentNode.classList.add('js')</script>
+<!--@include _sprite.html-->
+
+<!-- HERO -->
+<section class="hero" data-hero>
+  <div class="hero-media"><video data-usf-video="arrival" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+  <svg class="logo" role="img" aria-label="Chana Consultant"><use href="#logo-h"/></svg>
+  <p class="hero-cap" data-r="fade" style="--d:1800ms">ฟุตเทจจริง: อาจารย์ไบรอันเดินเข้าห้องสัมมนา และทั้งห้องลุกขึ้นปรบมือ</p>
+  <div class="hero-copy">
+    <p class="kick" data-r="fade" style="--d:900ms">Ultimate Success Formula Seminar<br>คลาสระลึกถึงอาจารย์ไบรอัน เทรซี่</p>
+    <h1 data-r="mask" style="--d:1050ms"><span class="ph">อยากประสบความสำเร็จ</span> <span class="ph">ก็ต้องเรียนรู้จาก</span><span class="ph">คนที่ประสบความสำเร็จ</span></h1>
+    <p class="sub" data-r style="--d:1300ms">เรียน <b>สมการความสำเร็จ 4 ตัว</b> ที่ทุกคนเรียนรู้ได้ จากประสบการณ์ 15 ปีที่ชนะ วนิชพันธุ์ ทำงานร่วมกับ Brian Tracy</p>
+    <div class="hero-cta" data-r style="--d:1450ms">
+      <a class="btn light" href="#register">จองที่นั่งของคุณ</a>
+      <span class="seat"><svg class="ic"><use href="#i-ticket"/></svg>จำกัดเพียง <b>82</b> ที่นั่ง ตามอายุของอาจารย์</span>
+    </div>
+  </div>
+  <ul class="facts" data-r="stagger" style="--d:1600ms">
+    <li><svg class="ic"><use href="#i-cal"/></svg><span><b>24 ม.ค. 2570</b>วันอาทิตย์ 24 JAN 2027</span></li>
+    <li><svg class="ic"><use href="#i-clock"/></svg><span><b>13.00–18.00 น.</b>คลาสสดครึ่งวัน</span></li>
+    <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Grande Centre Point</b>Ploenchit กรุงเทพฯ</span></li>
+    <li><svg class="ic"><use href="#i-gift"/></svg><span><b>แถมคลาสออนไลน์</b>ไว้ทบทวนหลังจบงาน</span></li>
+  </ul>
+</section>
+
+<!-- BRIAN'S WORDS -->
+<section class="band msg">
+  <div class="wrap">
+    <h2 data-r="mask">ประโยคที่อาจารย์ไบรอันพูดกับทุกห้องเรียน</h2>
+    <figure class="letterbox" data-r="wipe" style="margin:0 auto">
+      <video id="va-msg" data-usf-video="message" muted loop playsinline preload="auto" aria-label="Brian Tracy: You can learn anything you need to learn to achieve any goal you can set for yourselves"></video>
+      <button type="button" class="sound" data-sound-for="message" aria-pressed="false"><svg class="ic when-muted"><use href="#i-vol"/></svg><svg class="ic when-sound"><use href="#i-mute"/></svg><span>ฟังเสียงอาจารย์</span></button>
+    </figure>
+    <p class="cue" data-cues-for="message" aria-hidden="true"><span class="th"></span><span class="en"></span></p>
+    <p class="msg-note" data-r>คลาสนี้สร้างขึ้นบนประโยคนี้ ความสำเร็จเป็นทักษะ และทุกคนเรียนรู้ได้</p>
+  </div>
+</section>
+
+<!-- PAINS -->
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2 data-r="mask">คุณเป็นแบบนี้อยู่ไหม?</h2>
+      <p class="lead" data-r>คนส่วนใหญ่ไม่ได้พลาดเพราะขาดความตั้งใจ แต่ติดอยู่ในเรื่องเหล่านี้ ซึ่งแต่ละข้อตรงกับเสาหลักหนึ่งของสมการความสำเร็จพอดี ติ๊กข้อที่ตรงกับคุณได้เลย</p>
+    </div>
+    <div data-r>
+      <div class="pains" id="usf-pains"></div>
+      <div class="tally" id="usf-tally" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULA -->
+<section class="band" id="formula" style="padding-bottom:0">
+  <div class="wrap eq-grid">
+    <div class="eq-side">
+      <h2 data-r="mask">4 เสาหลักของสมการความสำเร็จ</h2>
+      <p class="lead" data-r>เนื้อหาหลักของหลักสูตร Ultimate Success Formula แบ่งเป็น 4 ส่วนที่ต่อยอดกัน และทักษะการขายคือตัวคูณ</p>
+      <ol class="eq" id="va-eq" aria-label="Goal บวก Habits บวก Time คูณ Sales เท่ากับ Success"></ol>
+    </div>
+    <div class="eq-panels" id="va-panels"></div>
+  </div>
+</section>
+
+<!-- 15 YEARS -->
+<section class="band">
+  <div class="wrap">
+    <div class="tl-head">
+      <div>
+        <h2 data-r="mask">15 ปีบนเวทีเดียวกับ Brian Tracy</h2>
+        <p class="lead" data-r>บิสเนสพาร์ทเนอร์ เมนเทอร์ และผู้ร่วมสอน ไล่เรียงจากงานจริงที่ผ่านมา</p>
+      </div>
+      <div class="rail-nav" data-r>
+        <button type="button" class="rbtn" data-rail="-1" aria-label="เลื่อนย้อนกลับ"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button type="button" class="rbtn" data-rail="1" aria-label="เลื่อนต่อ"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="va-rail" tabindex="0" aria-label="ไทม์ไลน์ 15 ปี"></div>
+    <div class="rail-bar" aria-hidden="true"><i id="va-bar"></i></div>
+  </div>
+</section>
+
+<!-- OFF STAGE -->
+<section class="band">
+  <div class="wrap off-grid">
+    <div class="off-photos">
+      <figure class="p1" data-r="wipe"><img data-usf-img="dinner1" alt="ชนะ วนิชพันธุ์ กับอาจารย์ไบรอัน เทรซี่ บนโต๊ะอาหาร" loading="lazy" width="1100" height="825"></figure>
+      <figure class="p2" data-r="wipe" style="--d:220ms"><img data-usf-img="dinner2" alt="อาจารย์ไบรอัน เทรซี่ บนโต๊ะอาหารค่ำ" loading="lazy" width="1100" height="825"></figure>
+    </div>
+    <div>
+      <blockquote data-r="mask">"อยากประสบความสำเร็จ ก็ต้องเรียนรู้จากคนที่ประสบความสำเร็จ แล้วทำตามที่เขาทำซะ"<cite>Brian Tracy</cite></blockquote>
+      <p data-r>แนวคิดง่ายๆ ที่คุณไบรอันใช้เอง จนก้าวหน้าในอาชีพการขายขึ้นเรื่อยๆ ไปถึงระดับผู้จัดการและผู้บริหาร</p>
+      <p data-r>คลาสนี้ส่งต่อแนวคิดเดียวกัน ผ่านประสบการณ์ทั้งบนเวทีและนอกเวทีที่ชนะได้เรียนจากอาจารย์ และเปิดรับเพียง <b style="color:#fff">82 ที่นั่ง เท่ากับอายุของอาจารย์</b></p>
+      <ul class="creds" data-r="stagger">
+        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>15 ปีกับ Brian Tracy</b>บิสเนสพาร์ทเนอร์ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ</b>Success Formula ออกจากถ้ำนั้นซะ และร่วมออกแบบหลักสูตรออนไลน์ Ultimate Success Formula</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ผู้ก่อตั้ง Chana Consultant</b>ผู้จัดสัมมนา B.A.N.K.® และ Neuro Selling</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section class="band">
+  <div class="wrap">
+    <h2 data-r="mask">7 บทเรียนที่ผมได้จากการร่วมงานกับ Brian Tracy</h2>
+    <p class="lead" data-r>ไม่ใช่แค่ทฤษฎีจากหนังสือ แต่คือสิ่งที่เห็นกับตาจากการทำงานและสอนบนเวทีเดียวกัน ในคลาสคุณจะได้ฟังเรื่องเล่าเบื้องหลังแบบเต็มๆ</p>
+    <div class="ls" id="va-ls" data-r></div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-r="mask">ถ้าคุณเป็น<span style="white-space:nowrap">หนึ่งในนี้</span> คลาสนี้ทำมาเพื่อคุณ</h2>
+    <ul class="who" id="usf-who" data-r="stagger" style="margin-top:36px"></ul>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="band" id="details" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-r="mask">จากเวทีของอาจารย์ สู่ห้องเรียนของคุณ</h2>
+    <div class="offer">
+      <figure class="handover" data-r="wipe">
+        <video data-usf-video="handover" muted loop playsinline preload="auto" aria-label="ชนะเปิดเวที แล้วส่งต่อให้อาจารย์ไบรอันขึ้นพูด"></video>
+        <figcaption>ชนะเปิดเวที ก่อนส่งต่อให้อาจารย์ไบรอันขึ้นพูด วันนี้ถึงคราวส่งต่อสิ่งที่ได้รับมาให้คุณ</figcaption>
+      </figure>
+      <div class="inc" data-r style="--d:120ms">
+        <h3>สิ่งที่คุณได้รับ</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสด 5 ชั่วโมง</b> สมการความสำเร็จครบทั้ง 4 เสาหลัก</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>เรื่องเล่าเบื้องหลัง 7 บทเรียน</b> จาก 15 ปีที่ทำงานร่วมกับ Brian Tracy</span></li>
+          <li><svg class="ic"><use href="#i-play"/></svg><span><b>ฟรี คลาสออนไลน์</b> บันทึกคลาสที่ชนะสอนร่วมกับอาจารย์ไบรอัน ไว้ทบทวนหลังจบงาน</span></li>
+          <li><svg class="ic"><use href="#i-cal"/></svg><span>24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น.</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span>Grande Centre Point Ploenchit</span></li>
+        </ul>
+      </div>
+      <div class="pricebox" data-r style="--d:240ms">
+        <span class="lbl">ค่าเข้าร่วม มูลค่าเพียง</span>
+        <div class="amt">9,950 <small>บาท</small></div>
+        <div class="bonus hg"><svg class="ic"><use href="#i-gift"/></svg>รับคลาสออนไลน์เพิ่มฟรี</div>
+        <a class="btn" href="#register">จองที่นั่งของคุณ</a>
+        <div class="seats hg"><svg class="ic" style="width:20px;height:20px"><use href="#i-ticket"/></svg>จำกัด 82 ที่นั่งเท่านั้น</div>
+        <div data-usf-count aria-label="นับถอยหลังถึงวันงาน"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="band light" id="register">
+  <!--@include _form.html-->
+</section>
+
+<!-- FAQ -->
+<section class="band light" style="padding-top:0">
+  <div class="wrap faqwrap">
+    <h2 data-r="mask">คำถามที่พบบ่อย</h2>
+    <div id="usf-faq" data-r style="margin-top:24px"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><svg class="logo" role="img" aria-label="Chana Consultant" style="color:#fff;margin-bottom:10px"><use href="#logo-h"/></svg>LINE OA <a href="https://line.me/R/ti/p/@chana.w">@chana.w</a> · info@chanaconsultant.com</div>
+    <div style="align-self:flex-end">ด้วยความระลึกถึงอาจารย์ไบรอัน เทรซี่ (1944–2026)</div>
+  </div>
+</footer>
+
+<div class="sticky"><small><b>24 ม.ค. 2570</b> · 13.00 น.<br>จำกัด 82 ที่นั่ง</small><a class="btn" href="#register">จองที่นั่ง</a></div>
+
+<!--@include _schema.html-->
+<script>
+{
+/*@include _data.js*/
+
+/* equation + pillar panels */
+const ops=['','+','+','×'],eq=_P('va-eq'),pan=_P('va-panels');
+eq.innerHTML=D.pillars.map((p,i)=>`<li data-n="${i}"><i>${ops[i]}</i><span>${p[2]}</span></li>`).join('')+`<li class="eq-res"><i>=</i><span>Success</span></li>`;
+pan.innerHTML=D.pillars.map((p,i)=>`<article class="pl" data-n="${i}"><span class="pl-term" aria-hidden="true">${ops[i]} ${p[2]}</span><span class="icbox">${ic(p[0])}</span><span class="pl-en">${esc(p[1])}</span><h3>${esc(p[3])}</h3><ul>${p[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+const terms=[...eq.querySelectorAll('li[data-n]')],pls=[...pan.children];
+const light=n=>{terms.forEach(t=>{const k=+t.dataset.n;t.classList.toggle('on',k<=n);t.classList.toggle('now',k===n)});pls.forEach((p,k)=>p.classList.toggle('now',k===n));eq.classList.toggle('done',n===3)};
+if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)light(+e.target.dataset.n)}),{rootMargin:'-45% 0px -45% 0px'});pls.forEach(p=>po.observe(p))}else light(3);
+
+/* 15-year rail */
+const rail=_P('va-rail'),bar=_P('va-bar');
+rail.innerHTML=D.story.map(s=>`<article class="tl-i">${s[3]?`<figure data-r="wipe"><img data-usf-img="${s[3]}" alt="${esc(s[4])}" loading="lazy"></figure>`:`<div class="tl-big" aria-hidden="true">${esc(s[0])}</div>`}<span class="tl-tag">${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></article>`).join('');
+const railP=()=>{const m=rail.scrollWidth-rail.clientWidth;bar.style.setProperty('--p',Math.max(.12,m>0?(rail.scrollLeft+rail.clientWidth)/rail.scrollWidth:1))};
+rail.addEventListener('scroll',()=>requestAnimationFrame(railP),{passive:true});railP();
+R.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.rail*(rail.firstElementChild.offsetWidth+24),behavior:RM?'auto':'smooth'})));
+
+/* lessons: one at a time, photo crossfades, quote rises in */
+const ls=_P('va-ls');
+ls.innerHTML=`<div class="ls-img">${D.lessons.map(l=>`<img data-usf-img="${l[0]}" alt="" loading="lazy">`).join('')}</div>
+ <div><span class="ls-no">Lesson <b id="va-ln">1</b> / ${D.lessons.length}</span><blockquote id="va-lq" aria-live="polite"><p class="en"></p><p class="th"></p></blockquote>
+ <div class="rail-nav"><button type="button" class="rbtn" data-ls="-1" aria-label="บทเรียนก่อนหน้า">${ic('left')}</button><button type="button" class="rbtn" data-ls="1" aria-label="บทเรียนถัดไป">${ic('arrow')}</button></div></div>`;
+const lq=_P('va-lq'),limgs=ls.querySelectorAll('.ls-img img');let lcur=0;
+const lput=()=>{const l=D.lessons[lcur];lq.querySelector('.en').textContent=l[1];lq.querySelector('.th').textContent=l[2];_P('va-ln').textContent=lcur+1};
+const lshow=i=>{lcur=(i+D.lessons.length)%D.lessons.length;limgs.forEach((im,j)=>im.classList.toggle('on',j===lcur));
+ if(RM||!lq.animate){lput();return}
+ lq.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'}).onfinish=()=>{lput();
+  lq.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:850,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'})}};
+limgs[0].classList.add('on');lput();
+ls.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(b)lshow(lcur+ +b.dataset.ls)});
+let lx=null;ls.addEventListener('pointerdown',e=>lx=e.clientX);ls.addEventListener('pointerup',e=>{if(lx!==null&&Math.abs(e.clientX-lx)>50)lshow(lcur+(e.clientX<lx?1:-1));lx=null});
+
+/*@include _core.js*/
+}
+</script>
+</div>
