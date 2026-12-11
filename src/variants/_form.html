@@ -1,0 +1,54 @@
+<div class="formbox" data-r>
+    <div style="text-align:center;margin-bottom:8px">
+      <span class="icbox" style="margin:0 auto 14px"><svg class="ic"><use href="#i-ticket"/></svg></span>
+      <h2 style="text-align:center;font-size:clamp(26px,3vw,34px);line-height:1.35">ลงทะเบียนจองที่นั่ง</h2>
+      <p style="color:#4b5565;font-size:15px;margin:6px 0 0">กรอกข้อมูล 1 นาที แล้วเลือกชำระเงินในขั้นถัดไป</p>
+    </div>
+
+    <form id="usfForm" novalidate style="margin-top:22px">
+      <div class="uf"><label for="uf-name">ชื่อ - นามสกุล (ภาษาอังกฤษ) <span class="rq">*</span></label><input id="uf-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="uf"><label for="uf-nick">ชื่อเล่น (ภาษาอังกฤษ)</label><input id="uf-nick" name="nickname" type="text"></div>
+      <div class="uf"><label for="uf-email">Email <span class="rq">*</span></label><input id="uf-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="uf"><label for="uf-tel">เบอร์โทร <span class="rq">*</span></label><input id="uf-tel" name="tel" type="tel" autocomplete="tel" required></div>
+      <div class="uf"><label for="uf-line">ID LINE</label><input id="uf-line" name="line" type="text"></div>
+      <div class="uf"><label for="uf-co">บริษัท / องค์กร</label><input id="uf-co" name="company" type="text" autocomplete="organization"></div>
+      <div class="uf"><label for="uf-pos">ตำแหน่ง</label><input id="uf-pos" name="position" type="text" autocomplete="organization-title"></div>
+      <div class="uf"><label for="uf-prob">ปัญหาที่อยากปรึกษาวิทยากร (ถ้ามี)</label><textarea id="uf-prob" name="problem" rows="2"></textarea></div>
+      <div class="uf"><label for="usf-promo">Promo Code <span style="color:#4b5565;font-weight:400">(ถ้ามี)</span></label><input id="usf-promo" name="code" type="text" autocapitalize="characters" placeholder="มีโค้ดใส่ที่นี่ (เว้นว่างได้)"></div>
+
+      <label class="uf-chk"><input type="checkbox" id="c-pdpa"><span>ข้าพเจ้ายินยอมให้ Chana Consultant Co., Ltd. เก็บ ใช้ และประมวลผลข้อมูลส่วนบุคคล เพื่อลงทะเบียนและติดต่อเรื่องสัมมนา ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) <span class="rq">*</span></span></label>
+      <label class="uf-chk"><input type="checkbox" id="c-copy"><span>ข้าพเจ้ารับทราบว่าเนื้อหา/เอกสาร/สื่อการสอนในสัมมนาเป็นลิขสิทธิ์ของบริษัท จะไม่บันทึกภาพ/เสียง/วิดีโอ หรือทำซ้ำ/เผยแพร่ โดยไม่ได้รับอนุญาต <span class="rq">*</span></span></label>
+      <label class="uf-chk"><input type="checkbox" id="c-media"><span>ยินยอมให้ถ่ายภาพ/บันทึกวิดีโอระหว่างงาน เพื่อประชาสัมพันธ์กิจกรรม (ไม่บังคับ)</span></label>
+
+      <div id="usf-err" class="uf-err" role="alert"></div>
+      <button type="button" class="btn" id="usf-check" style="margin-top:6px">ยืนยัน &amp; ดำเนินการต่อ</button>
+    </form>
+
+    <div id="usf-pay-panel" hidden style="margin-top:22px">
+      <div style="font-size:15px;color:#4b5565">ยอดที่ต้องชำระ</div>
+      <div class="amt" style="margin:2px 0"><span id="usf-price">9,950</span> <small>บาท</small></div>
+      <div id="usf-msg" style="font-size:14px;color:#4D6883;margin-bottom:14px;min-height:1.1em"></div>
+
+      <label id="usf-inv-row" class="uf-chk" style="margin-bottom:10px"><input type="checkbox" id="usf-invoice"><span>ขอใบกำกับภาษี <span style="color:#4D6883;font-size:13px">(ราคารวมภาษี · +VAT 7% − หัก ณ ที่จ่าย 3%)</span></span></label>
+      <div id="usf-tax" hidden>
+        <div class="uf"><label for="tax-name">ชื่อบริษัท (ออกใบกำกับภาษี) <span class="rq">*</span></label><input id="tax-name" type="text"></div>
+        <div class="uf"><label for="tax-id">เลขประจำตัวผู้เสียภาษี 13 หลัก <span class="rq">*</span></label><input id="tax-id" type="text" inputmode="numeric" maxlength="13"></div>
+        <div class="uf"><label for="tax-addr">ที่อยู่สำหรับออกใบกำกับภาษี <span class="rq">*</span></label><textarea id="tax-addr" rows="2"></textarea></div>
+        <div class="uf"><label for="tax-branch">สำนักงานใหญ่ / สาขา <span class="rq">*</span></label><input id="tax-branch" type="text" placeholder="เช่น สำนักงานใหญ่ หรือ สาขา 00001"></div>
+      </div>
+
+      <p style="font-size:14px;color:#4b5565;margin:4px 0 14px">ชำระได้ทั้ง <b>โอนเงิน</b> และ <b>บัตรเครดิต/เดบิต</b> ในหน้าถัดไป อย่างปลอดภัย</p>
+      <div id="usf-pay-err" class="uf-err" role="alert"></div>
+      <button type="button" class="btn" id="usf-paybtn">ยืนยันและชำระเงิน</button>
+      <button type="button" class="back" id="usf-back">‹ กลับไปแก้ข้อมูล</button>
+    </div>
+
+    <div id="usf-done" hidden style="margin-top:22px;text-align:center">
+      <div class="done-mark"><svg class="ic"><use href="#i-check"/></svg></div>
+      <h3 style="color:#00274E">ลงทะเบียนสำเร็จ</h3>
+      <p id="usf-done-msg" style="color:#4b5565;margin:8px 0 20px"></p>
+      <a id="usf-done-line" class="btn" href="#" target="_blank" rel="noopener">เข้ากลุ่ม LINE OpenChat</a>
+    </div>
+
+    <p style="font-size:15px;margin:20px 0 0;color:#4b5565;text-align:center">สอบถามเพิ่มเติม LINE OA <a href="https://line.me/R/ti/p/@chana.w" style="color:#00274E">@chana.w</a> หรือ info@chanaconsultant.com</p>
+  </div>

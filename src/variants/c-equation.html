@@ -1,0 +1,365 @@
+<!--@media arrival message handover duo dinner1 dinner2 stage books broadcast-->
+<!-- ===== USF Sales Page · Variant C "The Equation" · วางทั้งก้อนใน Custom HTML/Javascript element
+  IDEA: หลักสูตรนี้คือสมการ Goal + Habits + Time × Sales จึงให้สมการเป็นพระเอกของหน้า ตัวใหญ่ กดได้ และตอบสนองกับผู้อ่าน
+  พื้นฟ้าเทาอ่อนของแบรนด์ บล็อกกรมท่าเป็นจังหวะ ภาพจริงทั้งหมดโทนกรมท่า
+  จุดเด่น: สมการยักษ์ที่ประกอบตัวเองตอนเปิดหน้า + ติ๊กปัญหาแล้วตัวในสมการสว่างขึ้นตาม + แท็บ 4 เสาหลัก -->
+<!--@include _base.html-->
+<style>
+.usf.vc{--mute:#4D5C6E;background:var(--lbg)}
+.usf.vc h2{font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.3}
+.usf.vc .lead{font-size:18px;color:var(--mute);max-width:620px;margin-top:16px}
+.usf.vc .white{background:#fff}
+.usf.vc .navy{background:var(--navy);color:#C9D4E2;--ink:#fff;--mute:#AFBDCD;--line:rgba(255,255,255,.16);--card:rgba(255,255,255,.05);--acc:#fff;--on-acc:var(--navy);--soft:rgba(255,255,255,.1)}
+.usf.vc .duotone{background:var(--navy)}
+.usf.vc .duotone :is(img,video){filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity}
+
+/* top + hero equation */
+.usf.vc .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px max(6vw,20px) 0}
+.usf.vc .top .logo{color:var(--navy)}
+.usf.vc .top .btn{min-height:46px;padding:10px 22px;font-size:15px}
+.usf.vc .hero{padding:clamp(28px,5vw,64px) max(6vw,20px) clamp(56px,7vw,96px)}
+.usf.vc .kick{font:500 15px/1.5 "Poppins","Prompt",sans-serif;color:var(--n70);margin-bottom:6px}
+.usf.vc .eq{margin:0;font:300 clamp(36px,11vw,156px)/1.02 "Poppins",sans-serif;color:var(--navy);letter-spacing:-.01em}
+.usf.vc .eq-l{display:block;white-space:nowrap}
+.usf.vc .term{color:inherit;text-decoration:none;position:relative;display:inline-block;transition:color .5s var(--ease)}
+.usf.vc .term::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.04em;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.usf.vc .term:hover,.usf.vc .term:focus-visible{color:var(--n70)}
+.usf.vc .term:hover::after,.usf.vc .term:focus-visible::after{transform:scaleX(1)}
+.usf.vc .op{display:inline-block;color:var(--n40);margin:0 .12em}
+@media (prefers-reduced-motion:no-preference){
+  .usf.js.vc .eq .op{transition:transform 1.2s var(--ease),opacity .8s var(--ease);transition-delay:var(--d,0ms)}
+  .usf.js.vc .eq .op:not(.in){transform:rotate(-180deg) scale(.4);opacity:0}
+}
+.usf.vc .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(30px,4vw,52px);padding-top:clamp(26px,3vw,40px);border-top:1px solid var(--n40)}
+.usf.vc h1{font-weight:600;font-size:clamp(28px,3vw,42px);line-height:1.32}
+.usf.vc .sub{font-size:18px;color:var(--mute);margin:18px 0 26px;max-width:560px}
+.usf.vc .sub b{color:var(--navy);font-weight:600}
+.usf.vc .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.usf.vc .seat{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--navy);font-weight:500}
+.usf.vc .duo{margin:0;border-radius:24px;--rad:24px;overflow:hidden;position:relative}
+.usf.vc .duo img{width:100%;aspect-ratio:900/548;object-fit:cover}
+.usf.vc .duo figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 16px 12px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,20,40,.8))}
+
+.usf.vc .facts{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.usf.vc .facts li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
+.usf.vc .facts b{display:block;color:#fff;font-weight:600;font-size:16px}
+.usf.vc .factband{padding:28px max(6vw,20px)}
+
+/* pains light up the equation */
+.usf.vc .two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,80px);align-items:start}
+.usf.vc .live{position:sticky;top:12vh;background:#fff;border-radius:26px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 70px -45px rgba(0,39,78,.5)}
+.usf.vc .live-k{font-size:14px;color:var(--mute)}
+.usf.vc .mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:14px 0 18px;font:400 clamp(18px,1.8vw,24px)/1 "Poppins",sans-serif;color:var(--navy)}
+.usf.vc .mini .t{padding:8px 13px;border-radius:14px;border:1px solid var(--n15);transition:background .5s var(--ease),color .5s,border-color .5s,transform .6s var(--ease)}
+.usf.vc .mini .t.lit{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-3px)}
+.usf.vc .mini i{font-style:normal;color:var(--n40)}
+.usf.vc .live-msg{font-size:16px;color:var(--text);min-height:3.4em;margin:0}
+.usf.vc .live-msg b{color:var(--navy)}
+
+/* pillar tabs */
+.usf.vc .tabs{position:relative;display:flex;gap:4px;margin-top:40px;padding:6px;border-radius:999px;background:#fff;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.usf.vc .tab{position:relative;z-index:1;border:0;background:none;padding:12px 24px;border-radius:999px;font:500 18px "Poppins",sans-serif;color:var(--n70);cursor:pointer;transition:color .5s var(--ease);white-space:nowrap}
+.usf.vc .tab[aria-selected=true]{color:#fff}
+.usf.vc .tab i{font-style:normal;color:var(--n40);margin-right:6px}
+.usf.vc .tab[aria-selected=true] i{color:var(--n40)}
+.usf.vc .ink{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;background:var(--navy);transition:transform .7s var(--ease),width .7s var(--ease)}
+.usf.vc .panel{margin-top:22px;background:#fff;border-radius:28px;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px);min-height:330px}
+.usf.vc .panel .big{font:300 clamp(56px,7vw,104px)/1 "Poppins",sans-serif;color:var(--navy);margin:18px 0 6px}
+.usf.vc .panel .pl-en{font:500 15px "Poppins",sans-serif;color:var(--n70)}
+.usf.vc .panel h3{font-size:clamp(22px,2.2vw,28px);line-height:1.4;margin-bottom:18px}
+.usf.vc .panel ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.usf.vc .panel li{display:flex;gap:12px;align-items:flex-start}
+.usf.vc .panel li .ic{color:var(--n70);margin-top:2px}
+.usf.vc .panel .fix{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--lbg);font-size:15px;color:var(--navy)}
+
+/* where the formula comes from */
+.usf.vc .src{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:40px}
+.usf.vc .letterbox{position:relative;margin:0;aspect-ratio:960/316;border-radius:22px;--rad:22px;overflow:hidden;background:#000}
+.usf.vc .letterbox video{width:100%;height:100%;object-fit:cover}
+.usf.vc .cue{margin:20px 0 0;min-height:4.2em}
+.usf.vc .cue .th{font-size:clamp(22px,2.6vw,34px);font-weight:500;color:#fff;line-height:1.3}
+.usf.vc .cue .en{font:400 15px "Poppins",sans-serif;color:var(--n40);margin-top:6px}
+.usf.vc .creds{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.usf.vc .creds li{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.5}
+.usf.vc .creds b{display:block;color:#fff;font-weight:600;font-size:16px}
+
+/* proof mosaic */
+.usf.vc .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,220px);gap:14px;margin-top:40px}
+.usf.vc .tile{position:relative;margin:0;border-radius:20px;--rad:20px;overflow:hidden}
+.usf.vc .tile :is(img,video){width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .8s}
+.usf.vc .tile:hover :is(img,video){transform:scale(1.05)}
+.usf.vc .tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;font-size:14px;line-height:1.45;color:#fff;background:linear-gradient(transparent,rgba(0,20,40,.82));
+  opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.usf.vc .tile:is(:hover,:focus-within) figcaption,.usf.vc .tile.always figcaption{opacity:1;transform:none}
+.usf.vc .m-arrival{grid-column:1/3;grid-row:1/3}.usf.vc .m-stage{grid-column:3/5;grid-row:1/2}
+.usf.vc .m-d1{grid-column:3/4;grid-row:2/3}.usf.vc .m-d2{grid-column:4/5;grid-row:2/3}
+.usf.vc .m-hand{grid-column:1/2;grid-row:3/4}.usf.vc .m-books{grid-column:2/3;grid-row:3/4}.usf.vc .m-cast{grid-column:3/5;grid-row:3/4}
+
+/* lessons drift past in two rows */
+.usf.vc .marq{margin-top:44px;display:grid;gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.usf.vc .row{display:flex;width:max-content}
+.usf.vc .dup{display:contents}
+.usf.vc .q{flex:none;width:340px;margin-right:14px;background:#fff;border-radius:20px;padding:20px 22px}
+.usf.vc .q .no{font:500 13px "Poppins",sans-serif;color:var(--n70)}
+.usf.vc .q p{margin:6px 0 6px;font:500 19px/1.35 "Poppins",sans-serif;color:var(--navy)}
+.usf.vc .q span:last-child{font-size:15px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){
+  .usf.vc .row{animation:vcMarq 60s linear infinite}
+  .usf.vc .row.rev{animation-direction:reverse;animation-duration:70s}
+  .usf.vc .marq:hover .row{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce){.usf.vc .row{flex-wrap:wrap;width:auto;row-gap:14px}.usf.vc .row[aria-hidden],.usf.vc .dup{display:none}}
+@keyframes vcMarq{to{transform:translateX(-50%)}}
+
+/* offer */
+.usf.vc .offer{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:center}
+.usf.vc .offer ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.usf.vc .offer li{display:flex;gap:12px;font-size:16px;line-height:1.5}
+.usf.vc .offer li .ic{color:var(--n40)}
+.usf.vc .offer ul b{color:#fff;font-weight:600}
+.usf.vc .pricebox{--ink:var(--navy);--mute:#4b5565;--soft:var(--lbg);--acc:var(--navy);--on-acc:#fff;background:#fff;color:#1F2937;border-radius:26px;padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:6px}
+.usf.vc .pricebox .lbl{font-size:15px;color:#4b5565}
+.usf.vc .pricebox .btn{width:100%}
+.usf.vc .bonus{display:flex;gap:10px;align-items:center;background:var(--lbg);border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 16px;color:var(--navy)}
+.usf.vc .seats{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy);font-weight:500;margin:14px 0 12px}
+
+.usf.vc .faqwrap{max-width:820px}
+.usf.vc footer{background:var(--navy);color:#C9D4E2;padding:44px max(6vw,20px);font-size:15px}
+.usf.vc footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.usf.vc footer a{color:#fff}
+
+@media(max-width:980px){.usf.vc .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .usf.vc .hero-grid,.usf.vc .two,.usf.vc .panel,.usf.vc .src,.usf.vc .offer{grid-template-columns:1fr}
+  .usf.vc .live{position:static}
+  .usf.vc .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .usf.vc .mosaic>*{grid-column:auto!important;grid-row:auto!important}
+  .usf.vc .mosaic .m-arrival,.usf.vc .mosaic .m-stage,.usf.vc .mosaic .m-cast{grid-column:1/-1!important}
+  .usf.vc .mosaic .m-arrival{grid-row:span 2!important}
+  .usf.vc .tile figcaption{opacity:1;transform:none}
+  .usf.vc .top .btn{display:none}
+  .usf.vc footer{padding-bottom:110px}
+}
+@media(max-width:600px){.usf.vc .facts{grid-template-columns:1fr}.usf.vc .q{width:280px}.usf.vc .tab{padding:10px 16px;font-size:16px}}
+</style>
+<div class="usf vc">
+<script>document.currentScript.parentNode.classList.add('js')</script>
+<!--@include _sprite.html-->
+
+<div class="top"><svg class="logo" role="img" aria-label="Chana Consultant"><use href="#logo-h"/></svg><a class="btn" href="#register">จองที่นั่ง</a></div>
+
+<!-- HERO -->
+<section class="hero" data-hero>
+  <div class="wrap">
+    <p class="kick" data-r="fade">Ultimate Success Formula Seminar<br>คลาสระลึกถึงอาจารย์ไบรอัน เทรซี่</p>
+    <p class="eq" aria-label="Goal บวก Habits บวก Time คูณ Sales">
+      <span class="eq-l"><a class="term" href="#formula" data-tab="0" data-r="mask" style="--d:150ms">Goal</a><span class="op" data-r style="--d:420ms">+</span><a class="term" href="#formula" data-tab="1" data-r="mask" style="--d:520ms">Habits</a></span>
+      <span class="eq-l"><span class="op" data-r style="--d:780ms">+</span><a class="term" href="#formula" data-tab="2" data-r="mask" style="--d:880ms">Time</a><span class="op" data-r style="--d:1140ms">×</span><a class="term" href="#formula" data-tab="3" data-r="mask" style="--d:1240ms">Sales</a></span>
+    </p>
+    <div class="hero-grid">
+      <div>
+        <h1 data-r="mask" style="--d:1350ms"><span class="ph">อยากประสบความสำเร็จ</span> <span class="ph">ก็ต้องเรียนรู้จาก</span><span class="ph">คนที่ประสบความสำเร็จ</span></h1>
+        <p class="sub" data-r style="--d:1500ms">เรียน <b>สมการความสำเร็จ 4 ตัว</b> ที่ทุกคนเรียนรู้ได้ จากประสบการณ์ 15 ปีที่ชนะ วนิชพันธุ์ ทำงานร่วมกับ Brian Tracy</p>
+        <div class="cta-row" data-r style="--d:1620ms">
+          <a class="btn" href="#register">จองที่นั่งของคุณ</a>
+          <span class="seat hg"><svg class="ic"><use href="#i-ticket"/></svg>จำกัด 82 ที่นั่ง ตามอายุของอาจารย์</span>
+        </div>
+      </div>
+      <figure class="duo duotone" data-r="wipe" style="--d:1450ms">
+        <img data-usf-img="duo" alt="Brian Tracy และชนะ วนิชพันธุ์ วิทยากร Ultimate Success Formula" width="900" height="548">
+        <figcaption>Brian Tracy (1944–2026) และชนะ วนิชพันธุ์ ร่วมงานกัน 15 ปี</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="navy factband">
+  <ul class="facts wrap" data-r="stagger">
+    <li><span class="icbox"><svg class="ic"><use href="#i-cal"/></svg></span><span><b>24 ม.ค. 2570</b>วันอาทิตย์ 24 JAN 2027</span></li>
+    <li><span class="icbox"><svg class="ic"><use href="#i-clock"/></svg></span><span><b>13.00–18.00 น.</b>คลาสสดครึ่งวัน</span></li>
+    <li><span class="icbox"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Grande Centre Point</b>Ploenchit กรุงเทพฯ</span></li>
+    <li><span class="icbox"><svg class="ic"><use href="#i-gift"/></svg></span><span><b>แถมคลาสออนไลน์</b>ไว้ทบทวนหลังจบงาน</span></li>
+  </ul>
+</div>
+
+<!-- PAINS → EQUATION -->
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2 data-r="mask">คุณเป็นแบบนี้อยู่ไหม?</h2>
+      <p class="lead" data-r style="margin-bottom:28px">ติ๊กข้อที่ตรงกับคุณ แล้วดูว่าปัญหานั้นอยู่ตรงไหนในสมการ</p>
+      <div class="pains" id="usf-pains" data-r></div>
+      <div class="tally" id="usf-tally" aria-live="polite"></div>
+    </div>
+    <aside class="live" data-r style="--d:200ms" aria-live="polite">
+      <span class="live-k">สมการของคุณ</span>
+      <div class="mini" id="vc-mini"></div>
+      <p class="live-msg" id="vc-msg">ติ๊กปัญหาทางซ้าย แล้วตัวที่เกี่ยวข้องจะสว่างขึ้น</p>
+    </aside>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="band white" id="formula">
+  <div class="wrap">
+    <h2 data-r="mask">4 เสาหลักของสมการความสำเร็จ</h2>
+    <p class="lead" data-r>เนื้อหาหลักของหลักสูตร Ultimate Success Formula แบ่งเป็น 4 ส่วนที่ต่อยอดกัน และทักษะการขายคือตัวคูณของอีก 3 ตัว</p>
+    <div class="tabs" role="tablist" aria-label="4 เสาหลัก" id="vc-tabs" data-r><span class="ink" id="vc-ink" aria-hidden="true"></span></div>
+    <div class="panel" role="tabpanel" id="vc-panel" tabindex="0" data-r></div>
+  </div>
+</section>
+
+<!-- SOURCE -->
+<section class="band navy">
+  <div class="wrap">
+    <h2 data-r="mask">ที่มาของสมการ</h2>
+    <p class="lead" data-r>หลักคิดที่อาจารย์ไบรอันพูดกับทุกห้องเรียน และเป็นแกนของคลาสนี้</p>
+    <div class="src">
+      <div>
+        <figure class="letterbox" data-r="wipe">
+          <video data-usf-video="message" muted loop playsinline preload="auto" aria-label="Brian Tracy: You can learn anything you need to learn to achieve any goal you can set for yourselves"></video>
+          <button type="button" class="sound" data-sound-for="message" aria-pressed="false"><svg class="ic when-muted"><use href="#i-vol"/></svg><svg class="ic when-sound"><use href="#i-mute"/></svg><span>ฟังเสียงอาจารย์</span></button>
+        </figure>
+        <p class="cue" data-cues-for="message" aria-hidden="true"><span class="th"></span><span class="en"></span></p>
+      </div>
+      <ul class="creds" data-r="stagger">
+        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>15 ปีกับ Brian Tracy</b>บิสเนสพาร์ทเนอร์ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ</b>Success Formula ออกจากถ้ำนั้นซะ และร่วมออกแบบหลักสูตรออนไลน์ Ultimate Success Formula</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ผู้ก่อตั้ง Chana Consultant</b>ผู้จัดสัมมนา B.A.N.K.® และ Neuro Selling</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="band">
+  <div class="wrap">
+    <h2 data-r="mask">15 ปีบนเวทีเดียวกัน</h2>
+    <p class="lead" data-r>ภาพและคลิปจริงจากงานที่ชนะทำงานร่วมกับอาจารย์ไบรอัน ทั้งบนเวทีและนอกเวที</p>
+    <div class="mosaic">
+      <figure class="tile duotone m-arrival always" data-r="wipe"><video data-usf-video="arrival" muted loop playsinline preload="auto" aria-label="อาจารย์ไบรอันเดินเข้าห้องสัมมนา ผู้เข้าร่วมลุกขึ้นปรบมือ"></video><figcaption>วินาทีที่อาจารย์เดินเข้าห้อง ทั้งห้องลุกขึ้นปรบมือ</figcaption></figure>
+      <figure class="tile duotone m-stage" data-r="wipe" style="--d:100ms" tabindex="0"><img data-usf-img="stage" alt="ชนะบนเวที มีภาพอาจารย์ไบรอันบนจอด้านหลัง" loading="lazy"><figcaption>ชนะบนเวที กับภาพอาจารย์ไบรอันบนจอด้านหลัง</figcaption></figure>
+      <figure class="tile duotone m-d1" data-r="wipe" style="--d:200ms" tabindex="0"><img data-usf-img="dinner1" alt="ชนะกับอาจารย์ไบรอันบนโต๊ะอาหาร" loading="lazy"><figcaption>นอกเวที บนโต๊ะอาหาร</figcaption></figure>
+      <figure class="tile duotone m-d2" data-r="wipe" style="--d:300ms" tabindex="0"><img data-usf-img="dinner2" alt="อาจารย์ไบรอันบนโต๊ะอาหารค่ำ" loading="lazy"><figcaption>อาจารย์ไบรอันในมื้อค่ำ</figcaption></figure>
+      <figure class="tile duotone m-hand" data-r="wipe" style="--d:100ms" tabindex="0"><video data-usf-video="handover" muted loop playsinline preload="auto" aria-label="ชนะส่งเวทีต่อให้อาจารย์ไบรอัน"></video><figcaption>ชนะเปิดเวที ก่อนส่งต่อให้อาจารย์</figcaption></figure>
+      <figure class="tile duotone m-books" data-r="wipe" style="--d:200ms" tabindex="0"><img data-usf-img="books" alt="หนังสือ Success Formula พร้อมลายเซ็นของชนะ" loading="lazy"><figcaption>Success Formula หนังสือที่เขียนร่วม</figcaption></figure>
+      <figure class="tile duotone m-cast" data-r="wipe" style="--d:300ms" tabindex="0"><img data-usf-img="broadcast" alt="ชนะระหว่างถ่ายทอดสด Unstoppable Virtual Live Summit" loading="lazy"><figcaption>Unstoppable Virtual Live Summit 5–7 มิ.ย. 2020 ร่วมกับ Brian Tracy</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-r="mask">7 บทเรียนที่ผมได้จากการร่วมงานกับ Brian Tracy</h2>
+    <p class="lead" data-r>ในคลาสคุณจะได้ฟังเรื่องเล่าเบื้องหลังของแต่ละบทแบบเต็มๆ</p>
+  </div>
+  <div class="marq" id="vc-marq" data-r="fade"></div>
+</section>
+
+<!-- WHO -->
+<section class="band white">
+  <div class="wrap">
+    <h2 data-r="mask">ถ้าคุณเป็น<span style="white-space:nowrap">หนึ่งในนี้</span> คลาสนี้ทำมาเพื่อคุณ</h2>
+    <ul class="who" id="usf-who" data-r="stagger" style="margin-top:36px"></ul>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="band navy" id="details">
+  <div class="wrap">
+    <h2 data-r="mask">Ultimate Success Formula Seminar</h2>
+    <div class="offer">
+      <div data-r>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสด 5 ชั่วโมง</b> สมการความสำเร็จครบทั้ง 4 เสาหลัก</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>เรื่องเล่าเบื้องหลัง 7 บทเรียน</b> จาก 15 ปีที่ทำงานร่วมกับ Brian Tracy</span></li>
+          <li><svg class="ic"><use href="#i-play"/></svg><span><b>ฟรี คลาสออนไลน์</b> บันทึกคลาสที่ชนะสอนร่วมกับอาจารย์ไบรอัน ไว้ทบทวนหลังจบงาน</span></li>
+          <li><svg class="ic"><use href="#i-cal"/></svg><span>24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น.</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span>Grande Centre Point Ploenchit</span></li>
+        </ul>
+      </div>
+      <div class="pricebox" data-r style="--d:150ms">
+        <span class="lbl">ค่าเข้าร่วม มูลค่าเพียง</span>
+        <div class="amt">9,950 <small>บาท</small></div>
+        <div class="bonus hg"><svg class="ic"><use href="#i-gift"/></svg>รับคลาสออนไลน์เพิ่มฟรี</div>
+        <a class="btn" href="#register">จองที่นั่งของคุณ</a>
+        <div class="seats hg"><svg class="ic" style="width:20px;height:20px"><use href="#i-ticket"/></svg>จำกัด 82 ที่นั่งเท่านั้น</div>
+        <div data-usf-count aria-label="นับถอยหลังถึงวันงาน"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="band" id="register">
+  <!--@include _form.html-->
+</section>
+
+<!-- FAQ -->
+<section class="band white">
+  <div class="wrap faqwrap">
+    <h2 data-r="mask">คำถามที่พบบ่อย</h2>
+    <div id="usf-faq" data-r style="margin-top:24px"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><svg class="logo" role="img" aria-label="Chana Consultant" style="color:#fff;margin-bottom:10px"><use href="#logo-h"/></svg>LINE OA <a href="https://line.me/R/ti/p/@chana.w">@chana.w</a> · info@chanaconsultant.com</div>
+    <div style="align-self:flex-end">ด้วยความระลึกถึงอาจารย์ไบรอัน เทรซี่ (1944–2026)</div>
+  </div>
+</footer>
+
+<div class="sticky"><small><b>24 ม.ค. 2570</b> · 13.00 น.<br>จำกัด 82 ที่นั่ง</small><a class="btn" href="#register">จองที่นั่ง</a></div>
+
+<!--@include _schema.html-->
+<script>
+{
+/*@include _data.js*/
+const ops=['','+','+','×'];
+
+/* pillar tabs with a sliding ink */
+const tabs=_P('vc-tabs'),ink=_P('vc-ink'),panel=_P('vc-panel');
+tabs.insertAdjacentHTML('beforeend',D.pillars.map((p,i)=>`<button type="button" class="tab" role="tab" id="vc-tab${i}" aria-controls="vc-panel" aria-selected="${!i}" tabindex="${i?-1:0}">${ops[i]?`<i>${ops[i]}</i>`:''}${p[2]}</button>`).join(''));
+const tbs=[...tabs.querySelectorAll('.tab')];let tcur=0;
+const fill=i=>{const p=D.pillars[i],fixes=D.pains.filter(x=>x[1]===i).map(x=>x[0]);
+ panel.setAttribute('aria-labelledby','vc-tab'+i);
+ panel.innerHTML=`<div><span class="icbox">${ic(p[0])}</span><div class="big" aria-hidden="true">${p[2]}</div><span class="pl-en">${esc(p[1])}</span></div>
+  <div><h3>${esc(p[3])}</h3><ul>${p[4].map(x=>`<li>${ic('check')}<span>${esc(x)}</span></li>`).join('')}</ul>${fixes.length?`<p class="fix">แก้ปัญหา: ${fixes.map(esc).join(', ')}</p>`:''}</div>`;
+};
+const moveInk=()=>{const b=tbs[tcur];ink.style.width=b.offsetWidth+'px';ink.style.transform=`translateX(${b.offsetLeft}px)`};
+const pick=(i,focus)=>{if(i===tcur&&panel.innerHTML)return;tcur=i;tbs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});if(focus)tbs[i].focus();moveInk();
+ const swap=()=>{fill(i);inlineIcons(panel);panel.querySelectorAll('svg.ic').forEach(s=>requestAnimationFrame(()=>s.classList.add('on')));
+  if(!RM&&panel.animate)panel.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.16,1,.3,1)'})};
+ if(RM||!panel.animate||!panel.innerHTML){swap();return}
+ panel.animate([{opacity:1},{opacity:0}],{duration:160,easing:'ease-out',fill:'forwards'}).onfinish=swap};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)pick(tbs.indexOf(b))});
+tabs.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((tcur+d+4)%4,true)}});
+addEventListener('resize',moveInk);
+R.querySelectorAll('.term[data-tab]').forEach(a=>a.addEventListener('click',()=>pick(+a.dataset.tab)));
+const inlineIcons=root=>root.querySelectorAll('svg.ic').forEach(s=>{const u=s.querySelector('use');if(!u)return;const sym=document.getElementById(u.getAttribute('href').slice(1));
+ s.setAttribute('viewBox',sym.getAttribute('viewBox'));s.dataset.i=sym.id.slice(2);s.innerHTML=sym.innerHTML;s.querySelectorAll('path,circle,rect').forEach((p,k)=>{p.setAttribute('pathLength','1');p.style.setProperty('--k',k)})});
+fill(0);
+
+/* lessons marquee: the row is doubled so the loop has no seam */
+const qs=D.lessons.map((l,i)=>`<div class="q"><span class="no">Lesson ${i+1}</span><p>${esc(l[1])}</p><span>${esc(l[2])}</span></div>`);
+const q=qs.join(''),qr=qs.slice().reverse().join('');
+_P('vc-marq').innerHTML=`<div class="row">${q}<div class="dup" aria-hidden="true">${q}</div></div><div class="row rev" aria-hidden="true">${qr}${qr}</div>`;
+
+/*@include _core.js*/
+
+/* ticked pains light their term in the equation (after core has rendered the list) */
+const mini=_P('vc-mini'),msg=_P('vc-msg');
+mini.innerHTML=D.pillars.map((p,i)=>`${ops[i]?`<i>${ops[i]}</i>`:''}<span class="t" data-n="${i}">${p[2]}</span>`).join('');
+const mt=[...mini.querySelectorAll('.t')];
+_P('usf-pains').addEventListener('change',()=>{const lit=new Set();let chana=false;
+ _P('usf-pains').querySelectorAll('.pain').forEach(l=>{if(!l.querySelector('input').checked)return;const p=+l.dataset.p;if(p===-1)[0,1,2,3].forEach(n=>lit.add(n));else if(p===-2)chana=true;else lit.add(p)});
+ mt.forEach(t=>t.classList.toggle('lit',lit.has(+t.dataset.n)));
+ const names=[...lit].sort().map(n=>D.pillars[n][2]);
+ msg.innerHTML=!lit.size&&!chana?'ติ๊กปัญหาทางซ้าย แล้วตัวที่เกี่ยวข้องจะสว่างขึ้น'
+  :(lit.size?`ปัญหาของคุณอยู่ที่ <b>${names.join(', ')}</b> คลาสนี้สอนครบทั้ง 4 ตัว`:'')+(chana?`${lit.size?' และ':''}คุณจะได้เรียนจากประสบการณ์ 15 ปีของชนะกับอาจารย์ไบรอันโดยตรง`:'')});
+requestAnimationFrame(moveInk);if(document.fonts)document.fonts.ready.then(moveInk);
+}
+</script>
+</div>
