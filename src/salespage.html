@@ -1,0 +1,571 @@
+<!-- ===== Ultimate Success Formula Sales Page · วางทั้งก้อนใน Custom HTML/Javascript element ของ GHL =====
+  1) รูปทั้ง 9 รูปฝังอยู่ในโค้ดแล้ว วางแล้วใช้ได้เลย
+  2) ช่อง "วางฟอร์ม GHL ตรงนี้" ให้ใช้ Form element ของ GHL วางแทน
+  3) Meta title / description ใส่ใน Page Settings > SEO Meta Data -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ที่ปรึกษาผู้เชี่ยวชาญ ชัด อบอุ่น ให้เกียรติ (Brand Book: Expert · Warm · Clear)
+   IDEA: เอกสารเชิญสัมมนาระดับผู้บริหารของ Chana Consultant บนกระดาษสีอ่อน ปิดท้ายด้วย Brand Wave
+   PICTURE: ภาพจริงชนะคู่กับ Brian Tracy มองตรงมาที่ผู้อ่าน + ไอคอนเส้นบางแทนข้อความยาว
+   COLOUR/TYPE: Warm Neutral #F7F7F5 / White 55%, Chana Navy #00274E 30%, Light Blue Gray #E8EDF5 10% / Prompt + Poppins (Signature Collection สำหรับ Sale Page)
+   LAYOUT: หัวข้อชิดซ้ายพร้อม Gap Line, การ์ดสะอาด ไม่มีเงาหนัก, CTA สีเดียวทั้งหน้า
+   NEURO: ใบหน้า+สายตาดึงความสนใจ · ข้อมูลสำคัญ ≤4 ก้อนพร้อมไอคอน (ลด cognitive load) · ให้ผู้อ่านติ๊กปัญหาตัวเอง (self-reference)
+          · Authority จริง · เรื่องเล่า/อารมณ์ · Scarcity จริง 82 ที่ + นับถอยหลังถึงวันจริง · บอกคุณค่าก่อนราคา · FAQ ลดความลังเล · CTA คำเดียวกันทุกจุด */
+.usf{--navy:#00274E;--n70:#4D6883;--n40:#99A9B8;--n15:#D9DFE4;--lbg:#E8EDF5;--warm:#F7F7F5;--gray:#8B96A6;--ink:#1F2937;--mute:#4b5565;
+  font:17px/1.7 "Prompt","Poppins",system-ui,sans-serif;color:var(--ink);background:var(--warm);overflow-x:clip}
+.usf *{box-sizing:border-box;min-width:0}
+.usf img{max-width:100%;height:auto;display:block}
+.usf h1,.usf h2,.usf h3{color:var(--navy);margin:0;text-wrap:balance;letter-spacing:0}
+.usf h1{font-size:clamp(32px,4.4vw,50px);line-height:1.3;font-weight:600}
+.usf h2{font-size:clamp(26px,3.2vw,38px);line-height:1.35;font-weight:600}
+.usf h3{font-size:20px;line-height:1.45;font-weight:600}
+.usf p{margin:0 0 16px}
+.usf .en{font-family:"Poppins",sans-serif}
+.usf .band{padding:clamp(56px,7vw,96px) max(6vw,18px)}
+.usf .wrap{max-width:1160px;margin:0 auto}
+.usf .white{background:#fff}.usf .lbg{background:var(--lbg)}
+.usf .eyebrow{display:block;font-size:14px;font-weight:600;color:var(--n70);margin-bottom:10px}
+.usf .gap{display:block;width:56px;height:3px;background:var(--navy);margin:18px 0 22px}
+.usf .lead{font-size:18px;color:var(--mute);max-width:680px}
+.usf .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.usf .icbox{width:48px;height:48px;border-radius:12px;background:var(--lbg);color:var(--navy);display:grid;place-items:center;flex:none}
+.usf .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 34px;border-radius:10px;background:var(--navy);
+  color:#fff;font-weight:600;font-size:18px;text-decoration:none;transition:background .2s,transform .2s}
+.usf .btn:hover{background:var(--n70);transform:translateY(-1px)}
+.usf .btn:focus-visible{outline:3px solid var(--n40);outline-offset:3px}
+.usf .btn .ic{width:20px;height:20px}
+.usf .todo{background:#fff3c4;color:#6b4e00;border:1px dashed #c99a00;padding:1px 8px;border-radius:6px;font-size:.9em}
+.usf .note{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px;margin-top:14px}
+
+/* hero */
+.usf .hero{position:relative;padding-top:28px;padding-bottom:clamp(90px,11vw,150px)}
+.usf .hero .wrap:not(.topbar){display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1}
+.usf .hero .sub{font-size:20px;color:var(--mute);margin:18px 0 26px}
+.usf .hero .sub b{color:var(--navy);font-weight:600}
+.usf .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none}
+.usf .facts li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--n15);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4}
+.usf .facts li b{display:block;color:var(--navy);font-weight:600;font-size:16px}
+.usf .facts .icbox{width:40px;height:40px;border-radius:10px}
+.usf .hero-photo{border-radius:20px;overflow:hidden;background:var(--navy)}
+.usf .hero-photo figcaption{background:#fff;padding:12px 18px;font-size:14px;color:var(--mute);border:1px solid var(--n15);border-top:0;border-radius:0 0 20px 20px}
+.usf .wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(70px,9vw,130px);display:block}
+
+.usf .topbar{display:flex;align-items:center;margin-bottom:clamp(28px,4vw,48px)!important}
+.usf .logo{display:block;width:200px;height:48px}
+.usf footer .logo{width:180px;height:43px;margin-bottom:10px}
+.usf .offer .mark{height:220px}
+/* trust */
+.usf .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.usf .trust div{display:flex;gap:14px;align-items:flex-start}
+.usf .trust b{display:block;color:var(--navy);font-weight:600;font-size:17px;line-height:1.4}
+.usf .trust span{font-size:15px;color:var(--mute);line-height:1.5}
+
+/* pains */
+.usf .two{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+.usf .pains{display:grid;gap:10px}
+.usf .pain{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--n15);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.usf .pain input{appearance:none;width:24px;height:24px;border:2px solid var(--n40);border-radius:6px;flex:none;margin:2px 0 0;display:grid;place-items:center;cursor:pointer}
+.usf .pain input:checked{background:var(--navy);border-color:var(--navy)}
+.usf .pain input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.usf .pain input:focus-visible{outline:3px solid var(--n40);outline-offset:2px}
+.usf .pain b{display:block;color:var(--ink);font-weight:500;line-height:1.45}
+.usf .pain small{display:block;font-size:14px;color:var(--n70);margin-top:2px}
+.usf .pain:has(input:checked){border-color:var(--navy);background:#fbfcfe}
+.usf .tally{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--navy);color:#fff;font-size:16px;display:none}
+.usf .tally.on{display:block}
+
+/* pillars */
+.usf .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.usf .card{background:#fff;border:1px solid var(--n15);border-radius:16px;padding:24px}
+.usf .pillar .en{display:block;font-size:14px;font-weight:600;color:var(--n70);margin:16px 0 2px}
+.usf .pillar h3{font-size:19px;margin-bottom:12px}
+.usf .pillar ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.55;color:var(--mute)}
+.usf .pillar li{position:relative;padding-left:18px;margin-bottom:8px}
+.usf .pillar li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--n40)}
+.usf .eqline{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:26px;font-family:"Poppins",sans-serif;font-weight:500;color:var(--navy);font-size:16px}
+.usf .eqline span{background:var(--lbg);border-radius:999px;padding:6px 14px}
+.usf .eqline i{font-style:normal;color:var(--gray)}
+
+/* story */
+.usf .story{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
+.usf .story img{border-radius:16px}
+.usf blockquote{margin:0 0 22px;padding-left:20px;border-left:3px solid var(--navy);font-size:clamp(21px,2.4vw,26px);line-height:1.55;color:var(--navy);font-weight:500}
+.usf cite{display:block;font-style:normal;font-size:15px;color:var(--gray);margin-top:8px}
+
+/* lessons */
+.usf .lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.usf .lesson{background:#fff;border:1px solid var(--n15);border-radius:14px;overflow:hidden;margin:0}
+.usf .lesson img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.usf .lesson figcaption{padding:14px 16px 16px}
+.usf .lesson .no{font-family:"Poppins",sans-serif;font-size:13px;font-weight:600;color:var(--n70)}
+.usf .lesson .q{display:block;font-family:"Poppins",sans-serif;font-weight:500;color:var(--navy);font-size:15px;line-height:1.4;margin:2px 0 4px}
+.usf .lesson .th{font-size:15px;color:var(--mute);line-height:1.5}
+.usf .lesson.cta{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:24px;border:0}
+.usf .lesson.cta p{color:#dfe5ee;font-size:16px}
+.usf .lesson.cta .btn{background:#fff;color:var(--navy)}
+
+/* speaker */
+.usf .creds{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.usf .creds li{display:flex;gap:14px;align-items:center;font-size:16px;line-height:1.5}
+
+/* who */
+.usf .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.usf .who div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--n15);border-radius:14px;padding:18px}
+.usf .who b{display:block;color:var(--navy);font-weight:600;line-height:1.4}
+.usf .who span{font-size:15px;color:var(--mute);line-height:1.5}
+
+/* offer */
+.usf .offer{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;display:grid;grid-template-columns:1.15fr .85fr;margin-top:36px}
+.usf .offer .mark{position:absolute;left:-50px;bottom:-60px;width:420px;opacity:.08;pointer-events:none}
+.usf .offer .inc{padding:clamp(26px,4vw,44px);position:relative}
+.usf .offer h3{color:#fff;font-size:22px;margin-bottom:18px}
+.usf .offer ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.usf .offer li{display:flex;gap:12px;align-items:flex-start;color:#e6ebf2;font-size:16px;line-height:1.5}
+.usf .offer li .ic{color:var(--n40);margin-top:1px}
+.usf .offer li b{color:#fff;font-weight:600}
+.usf .pricebox{background:#fff;color:var(--ink);margin:14px;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+.usf .pricebox .lbl{font-size:15px;color:var(--mute)}
+.usf .amt{font-family:"Poppins",sans-serif;font-weight:600;font-size:clamp(42px,5vw,54px);color:var(--navy);line-height:1.1;white-space:nowrap}
+.usf .amt small{font-family:"Prompt",sans-serif;font-size:20px;font-weight:500}
+.usf .bonus{display:flex;gap:10px;align-items:center;background:var(--lbg);border-radius:10px;padding:10px 12px;font-size:15px;margin:12px 0 18px;color:var(--navy)}
+.usf .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.usf .count div{background:var(--warm);border-radius:10px;padding:8px 4px;text-align:center}
+.usf .count b{display:block;font-family:"Poppins",sans-serif;font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+.usf .count span{font-size:12px;color:var(--mute)}
+.usf .seats{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--navy);font-weight:500;margin-top:14px}
+
+/* register */
+.usf .formbox{max-width:760px;margin:0 auto;background:#fff;border:2px dashed var(--n40);border-radius:18px;padding:36px 24px;text-align:center}
+
+/* faq */
+.usf .faqwrap{max-width:820px}
+.usf details{background:#fff;border:1px solid var(--n15);border-radius:12px;margin-bottom:10px}
+.usf summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;min-height:56px;font-weight:500;color:var(--navy)}
+.usf summary::-webkit-details-marker{display:none}
+.usf summary .ic{transition:transform .2s;color:var(--n70)}
+.usf details[open] summary .ic{transform:rotate(45deg)}
+.usf summary:focus-visible{outline:3px solid var(--n40);border-radius:12px}
+.usf details p{padding:0 20px 18px;margin:0;color:var(--mute)}
+
+.usf footer{background:var(--navy);color:#c5cfdc;padding:40px max(6vw,18px);font-size:15px}
+.usf footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.usf footer b{color:#fff;font-weight:600}
+.usf footer a{color:#fff}
+.usf .tag{font-family:"Poppins",sans-serif;font-size:12px;letter-spacing:.24em;color:var(--gray);margin-top:6px}
+.usf .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--n15);padding:10px 14px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px rgba(0,39,78,.08)}
+.usf .sticky small{font-size:14px;line-height:1.35;color:var(--mute)}
+.usf .sticky small b{color:var(--navy);font-weight:600}
+.usf .sticky .btn{min-height:48px;padding:10px 22px;font-size:16px;width:auto}
+
+@media(max-width:980px){
+  .usf .grid4,.usf .lessons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .usf .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .usf .hero .wrap:not(.topbar),.usf .two,.usf .story,.usf .offer{grid-template-columns:1fr}
+  .usf .trust{grid-template-columns:1fr}
+  .usf .sticky{display:flex}
+  .usf footer{padding-bottom:110px}
+}
+@media(max-width:600px){
+  .usf{font-size:16px}
+  .usf .grid4,.usf .who{grid-template-columns:1fr}
+  .usf .facts{gap:8px}.usf .facts li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;font-size:13px}
+  .usf .lessons{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(6vw,18px));padding:0 max(6vw,18px) 8px}
+  .usf .lesson{flex:0 0 82%;scroll-snap-align:center}
+  .usf .btn{width:100%}
+  .usf .hero .sub{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.usf *{transition:none!important}}
+</style>
+<div class="usf">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-lead" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m10 8 5 3-5 3z"/><path d="M8 22h8"/></symbol>
+</svg>
+
+<!-- HERO -->
+<section class="band hero">
+  <div class="wrap topbar"><svg class="logo" role="img" aria-label="Chana Consultant" style="color:var(--navy)"><use href="#logo-h"/></svg></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span style="white-space:nowrap">Ultimate Success Formula Seminar</span> · <span style="white-space:nowrap">คลาสระลึกถึงอาจารย์ไบรอัน เทรซี่</span></span>
+      <h1>อยากประสบความสำเร็จ ก็ต้องเรียนรู้จากคนที่ประสบความสำเร็จ</h1>
+      <p class="sub">เรียน <b>สมการความสำเร็จ 4 ตัว</b> ที่ทุกคนเรียนรู้ได้ จากประสบการณ์ 15 ปีที่ชนะ วนิชพันธุ์ ทำงานร่วมกับ Brian Tracy</p>
+      <ul class="facts">
+        <li><span class="icbox"><svg class="ic"><use href="#i-cal"/></svg></span><span><b>24 ม.ค. 2570</b>วันอาทิตย์ · 24 JAN 2027</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-clock"/></svg></span><span><b>13.00–18.00 น.</b>คลาสสดครึ่งวัน</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Grande Centre Point</b>Ploenchit กรุงเทพฯ</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-gift"/></svg></span><span><b>แถมคลาสออนไลน์</b>ไว้ทบทวนหลังจบงาน</span></li>
+      </ul>
+      <a class="btn" href="#register">จองที่นั่งของคุณ <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <p class="note"><svg class="ic" style="width:18px;height:18px"><use href="#i-ticket"/></svg>จำกัดเพียง 82 ที่นั่ง ตามอายุของอาจารย์ไบรอัน</p>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <img data-usf-img="duo" alt="Brian Tracy และชนะ วนิชพันธุ์ วิทยากร Ultimate Success Formula" width="900" height="548">
+      <figcaption>Brian Tracy (1944–2026) และชนะ วนิชพันธุ์ · ร่วมงานกัน 15 ปี</figcaption>
+    </figure>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#E8EDF5" d="M0 120C360 120 720 90 1080 50 1260 30 1380 18 1440 14V140H0Z"/>
+    <path fill="#99A9B8" d="M0 132C380 132 760 110 1100 76 1280 58 1390 46 1440 42V140H0Z"/>
+    <path fill="#4D6883" d="M0 138C420 138 800 126 1120 102 1290 89 1400 78 1440 74V140H0Z"/>
+    <path fill="#00274E" d="M0 140C460 140 860 136 1160 122 1310 115 1410 108 1440 105V140H0Z"/>
+  </svg>
+</section>
+
+<!-- TRUST -->
+<section class="band white" style="padding-block:40px">
+  <div class="wrap trust">
+    <div><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>15 ปีกับ Brian Tracy</b>บิสเนสพาร์ทเนอร์ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></div>
+    <div><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ</b>Success Formula ออกจากถ้ำนั้นซะ และร่วมออกแบบหลักสูตรออนไลน์ Ultimate Success Formula</span></div>
+    <div><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ผู้ก่อตั้ง Chana Consultant</b>ผู้จัดสัมมนา B.A.N.K.® และ Neuro Selling</span></div>
+  </div>
+</section>
+
+<!-- PAINS -->
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <span class="eyebrow">ลองเช็กตัวเองดูก่อน</span>
+      <h2>คุณเป็นแบบนี้อยู่ไหม?</h2>
+      <span class="gap"></span>
+      <p class="lead">คนส่วนใหญ่ไม่ได้พลาดเพราะขาดความตั้งใจ แต่ติดอยู่ในเรื่องเหล่านี้ ซึ่งแต่ละข้อตรงกับเสาหลักหนึ่งของสมการความสำเร็จพอดี</p>
+      <p class="lead">ติ๊กข้อที่ตรงกับคุณได้เลย</p>
+    </div>
+    <div>
+      <div class="pains" id="usf-pains"></div>
+      <div class="tally" id="usf-tally" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="band white">
+  <div class="wrap">
+    <span class="eyebrow">สิ่งที่คุณจะได้กลับไป</span>
+    <h2>4 เสาหลักของสมการความสำเร็จ</h2>
+    <span class="gap"></span>
+    <p class="lead">เนื้อหาหลักของหลักสูตร Ultimate Success Formula แบ่งเป็น 4 ส่วนที่ต่อยอดกัน</p>
+    <div class="eqline" aria-label="Goal Setting บวก Success Habits บวก Time Management คูณ Sales and Influence"><span>Goal Setting</span><i>+</i><span>Success Habits</span><i>+</i><span>Time Management</span><i>×</i><span>Sales &amp; Influence</span></div>
+    <div class="grid4" id="usf-pillars"></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="band">
+  <div class="wrap story">
+    <img data-usf-img="memorial" alt="In loving memory Brian Tracy 1944–2026" loading="lazy" width="680" height="770">
+    <div>
+      <span class="eyebrow">ทำไมต้องคลาสนี้</span>
+      <blockquote>"อยากประสบความสำเร็จ ก็ต้องเรียนรู้จากคนที่ประสบความสำเร็จ แล้วทำตามที่เขาทำซะ"<cite>Brian Tracy</cite></blockquote>
+      <p>แนวคิดง่ายๆ ที่คุณไบรอันใช้เอง จนก้าวหน้าในอาชีพการขายขึ้นเรื่อยๆ ไปถึงระดับผู้จัดการและผู้บริหาร</p>
+      <p>คลาสนี้ส่งต่อแนวคิดเดียวกัน ผ่านประสบการณ์ 15 ปีที่ชนะทำงานร่วมกับอาจารย์ในฐานะพาร์ทเนอร์ เมนเทอร์ และโรลโมเดล และเปิดรับเพียง <b>82 ที่นั่ง เท่ากับอายุของอาจารย์</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section class="band lbg">
+  <div class="wrap">
+    <span class="eyebrow">เบื้องหลังจากการทำงานจริง</span>
+    <h2>7 บทเรียนที่ผมได้จากการร่วมงานกับ Brian Tracy</h2>
+    <span class="gap"></span>
+    <p class="lead">ไม่ใช่แค่ทฤษฎีจากหนังสือ แต่คือสิ่งที่เห็นกับตาจากการทำงานและสอนบนเวทีเดียวกัน ในคลาสคุณจะได้ฟังเรื่องเล่าเบื้องหลังแบบเต็มๆ</p>
+    <div class="lessons" id="usf-lessons"></div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow">คลาสนี้เหมาะกับใคร</span>
+    <h2>ถ้าคุณเป็น<span style="white-space:nowrap">หนึ่งในนี้</span> คลาสนี้ทำมาเพื่อคุณ</h2>
+    <span class="gap"></span>
+    <div class="who" id="usf-who"></div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="band white" id="details">
+  <div class="wrap">
+    <span class="eyebrow">รายละเอียดและค่าเข้าร่วม</span>
+    <h2>Ultimate Success Formula Seminar</h2>
+    <span class="gap"></span>
+    <div class="offer">
+      <svg class="mark" aria-hidden="true" style="color:#fff"><use href="#logo-i"/></svg>
+      <div class="inc">
+        <h3>สิ่งที่คุณได้รับ</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสด 5 ชั่วโมง</b> สมการความสำเร็จครบทั้ง 4 เสาหลัก</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>เรื่องเล่าเบื้องหลัง 7 บทเรียน</b> จาก 15 ปีที่ทำงานร่วมกับ Brian Tracy</span></li>
+          <li><svg class="ic"><use href="#i-play"/></svg><span><b>ฟรี คลาสออนไลน์</b> บันทึกคลาสที่ชนะสอนร่วมกับอาจารย์ไบรอัน ไว้ทบทวนหลังจบงาน</span></li>
+          <li><svg class="ic"><use href="#i-cal"/></svg><span>24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น.</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span>Grande Centre Point Ploenchit</span></li>
+        </ul>
+      </div>
+      <div class="pricebox">
+        <span class="lbl">ค่าเข้าร่วม มูลค่าเพียง</span>
+        <div class="amt">9,950 <small>บาท</small></div>
+        <div class="bonus"><svg class="ic"><use href="#i-gift"/></svg>รับคลาสออนไลน์เพิ่มฟรี</div>
+        <a class="btn" href="#register">จองที่นั่งของคุณ</a>
+        <div class="seats"><svg class="ic" style="width:20px;height:20px"><use href="#i-ticket"/></svg>จำกัด 82 ที่นั่งเท่านั้น</div>
+        <div class="count" id="usf-count" aria-label="นับถอยหลังถึงวันงาน">
+          <div><b data-u="d">--</b><span>วัน</span></div><div><b data-u="h">--</b><span>ชั่วโมง</span></div><div><b data-u="m">--</b><span>นาที</span></div><div><b data-u="s">--</b><span>วินาที</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="band lbg" id="register">
+  <style>
+  .usf .uf{margin-bottom:14px}
+  .usf .uf label{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:5px}
+  .usf .uf input,.usf .uf textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--n15);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  .usf .uf textarea{min-height:62px;resize:vertical}
+  .usf .uf input:focus,.usf .uf textarea:focus{outline:none;border-color:var(--navy)}
+  .usf .rq{color:#b70000}
+  .usf .uf-chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;cursor:pointer;font-size:14px;color:var(--ink);line-height:1.5}
+  .usf .uf-chk input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:#00274E}
+  .usf .uf-err{color:#b70000;font-size:14px;margin:8px 0;display:none}
+  .usf .uf-err.on{display:block}
+  </style>
+  <div class="formbox" style="text-align:left;max-width:600px">
+    <div style="text-align:center;margin-bottom:8px">
+      <span class="icbox" style="margin:0 auto 14px"><svg class="ic"><use href="#i-ticket"/></svg></span>
+      <h2 style="text-align:center">ลงทะเบียนจองที่นั่ง</h2>
+    </div>
+
+    <!-- ฟอร์มกรอกข้อมูล -->
+    <form id="usfForm" novalidate style="margin-top:22px">
+      <div class="uf"><label>ชื่อ - นามสกุล (ภาษาอังกฤษ) <span class="rq">*</span></label><input name="name" type="text" autocomplete="name" required></div>
+      <div class="uf"><label>ชื่อเล่น (ภาษาอังกฤษ)</label><input name="nickname" type="text"></div>
+      <div class="uf"><label>Email <span class="rq">*</span></label><input name="email" type="email" autocomplete="email" required></div>
+      <div class="uf"><label>เบอร์โทร <span class="rq">*</span></label><input name="tel" type="tel" autocomplete="tel" required></div>
+      <div class="uf"><label>ID LINE</label><input name="line" type="text"></div>
+      <div class="uf"><label>บริษัท / องค์กร</label><input name="company" type="text"></div>
+      <div class="uf"><label>ตำแหน่ง</label><input name="position" type="text"></div>
+      <div class="uf"><label>ปัญหาที่อยากปรึกษาวิทยากร (ถ้ามี)</label><textarea name="problem" rows="2"></textarea></div>
+      <div class="uf"><label>Promo Code <span style="color:var(--mute);font-weight:400">(ถ้ามี)</span></label><input id="usf-promo" name="code" type="text" autocapitalize="characters" placeholder="มีโค้ดใส่ที่นี่ (เว้นว่างได้)"></div>
+
+      <label class="uf-chk"><input type="checkbox" id="c-pdpa"><span>ข้าพเจ้ายินยอมให้ Chana Consultant Co., Ltd. เก็บ ใช้ และประมวลผลข้อมูลส่วนบุคคล เพื่อลงทะเบียนและติดต่อเรื่องสัมมนา ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) <span class="rq">*</span></span></label>
+      <label class="uf-chk"><input type="checkbox" id="c-copy"><span>ข้าพเจ้ารับทราบว่าเนื้อหา/เอกสาร/สื่อการสอนในสัมมนาเป็นลิขสิทธิ์ของบริษัท จะไม่บันทึกภาพ/เสียง/วิดีโอ หรือทำซ้ำ/เผยแพร่ โดยไม่ได้รับอนุญาต <span class="rq">*</span></span></label>
+      <label class="uf-chk"><input type="checkbox" id="c-media"><span>ยินยอมให้ถ่ายภาพ/บันทึกวิดีโอระหว่างงาน เพื่อประชาสัมพันธ์กิจกรรม (ไม่บังคับ)</span></label>
+
+      <div id="usf-err" class="uf-err"></div>
+      <button type="button" class="btn" id="usf-check" style="width:100%;margin-top:6px">ยืนยัน &amp; ดำเนินการต่อ</button>
+    </form>
+
+    <!-- PAY PANEL -->
+    <div id="usf-pay-panel" hidden style="margin-top:22px;background:#fff;border:1px solid var(--n15);border-radius:16px;padding:24px 20px">
+      <div style="font-size:15px;color:var(--mute)">ยอดที่ต้องชำระ</div>
+      <div class="amt" style="margin:2px 0"><span id="usf-price">9,950</span> <small>บาท</small></div>
+      <div id="usf-msg" style="font-size:14px;color:var(--n70);margin-bottom:14px;min-height:1.1em"></div>
+
+      <label id="usf-inv-row" class="uf-chk" style="margin-bottom:10px"><input type="checkbox" id="usf-invoice"><span>ขอใบกำกับภาษี <span style="color:var(--n70);font-size:13px">(ราคารวมภาษี · +VAT 7% − หัก ณ ที่จ่าย 3%)</span></span></label>
+      <div id="usf-tax" hidden>
+        <div class="uf"><label>ชื่อบริษัท (ออกใบกำกับภาษี) <span class="rq">*</span></label><input id="tax-name" type="text"></div>
+        <div class="uf"><label>เลขประจำตัวผู้เสียภาษี 13 หลัก <span class="rq">*</span></label><input id="tax-id" type="text" inputmode="numeric" maxlength="13"></div>
+        <div class="uf"><label>ที่อยู่สำหรับออกใบกำกับภาษี <span class="rq">*</span></label><textarea id="tax-addr" rows="2"></textarea></div>
+        <div class="uf"><label>สำนักงานใหญ่ / สาขา <span class="rq">*</span></label><input id="tax-branch" type="text" placeholder="เช่น สำนักงานใหญ่ หรือ สาขา 00001"></div>
+      </div>
+
+      <p style="font-size:14px;color:var(--mute);margin:4px 0 14px">ชำระได้ทั้ง <b>โอนเงิน</b> และ <b>บัตรเครดิต/เดบิต</b> ในหน้าถัดไป อย่างปลอดภัย</p>
+      <div id="usf-pay-err" class="uf-err"></div>
+      <button type="button" class="btn" id="usf-paybtn" style="width:100%">ยืนยันและชำระเงิน</button>
+      <button type="button" id="usf-back" style="width:100%;margin-top:10px;background:none;border:0;color:var(--n70);font:inherit;cursor:pointer;text-decoration:underline">‹ กลับไปแก้ข้อมูล</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="usf-done" hidden style="margin-top:22px;text-align:center">
+      <div style="width:72px;height:72px;border-radius:50%;background:#e8f7ee;display:grid;place-items:center;margin:0 auto 16px"><svg class="ic" style="width:38px;height:38px;color:#06C755;stroke-width:2.4"><use href="#i-check"/></svg></div>
+      <h3 style="color:var(--navy)">ลงทะเบียนสำเร็จ 🎉</h3>
+      <p id="usf-done-msg" style="color:var(--mute);margin:8px 0 20px"></p>
+      <a id="usf-done-line" class="btn" href="#" target="_blank" rel="noopener" style="width:100%;background:#06C755">เข้ากลุ่ม LINE OpenChat</a>
+    </div>
+
+    <p style="font-size:15px;margin:20px 0 0;color:var(--mute);text-align:center">สอบถามเพิ่มเติม LINE OA <a href="https://line.me/R/ti/p/@chana.w" style="color:var(--navy)">@chana.w</a> หรือ info@chanaconsultant.com</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band">
+  <div class="wrap faqwrap">
+    <span class="eyebrow">FAQ</span>
+    <h2>คำถามที่พบบ่อย</h2>
+    <span class="gap"></span>
+    <div id="usf-faq"></div>
+    <p style="margin-top:28px"><a class="btn" href="#register">จองที่นั่งของคุณ <svg class="ic"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><svg class="logo" role="img" aria-label="Chana Consultant" style="color:#fff"><use href="#logo-h"/></svg><div class="tag">STRATEGY · PEOPLE · GROWTH</div></div>
+    <div>LINE OA <a href="https://line.me/R/ti/p/@chana.w">@chana.w</a> · info@chanaconsultant.com<br><span style="font-size:13px">ด้วยความระลึกถึงอาจารย์ไบรอัน เทรซี่ (1944–2026)</span></div>
+  </div>
+</footer>
+
+<div class="sticky"><small><b>24 ม.ค. 2570</b> · 13.00 น.<br>จำกัด 82 ที่นั่ง</small><a class="btn" href="#register">จองที่นั่ง</a></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Event","name":"Ultimate Success Formula Seminar","description":"คลาสระลึกถึงอาจารย์ไบรอัน เทรซี่ เรียนสมการความสำเร็จ 4 ตัว Goal Setting, Success Habits, Time Management, Sales & Influence กับชนะ วนิชพันธุ์",
+"startDate":"2027-01-24T13:00:00+07:00","endDate":"2027-01-24T18:00:00+07:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled",
+"location":{"@type":"Place","name":"Grande Centre Point Ploenchit","address":{"@type":"PostalAddress","addressLocality":"Bangkok","addressCountry":"TH"}},
+"performer":{"@type":"Person","name":"ชนะ วนิชพันธุ์"},"organizer":{"@type":"Organization","name":"Chana Consultant","url":"https://meetchana.co"},
+"offers":{"@type":"Offer","price":"9950","priceCurrency":"THB","availability":"https://schema.org/LimitedAvailability"},"maximumAttendeeCapacity":82}
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+
+const pains=[
+ ["ตั้งเป้าทุกปี แต่ไม่เคยถึง","Goal Setting"],
+ ["รู้ว่าควรทำอะไร แต่ทำไม่ต่อเนื่อง","Success Habits"],
+ ["งานล้นมือ แต่เวลาไม่พอ","Time Management"],
+ ["สื่อสารแล้วไม่เกิด ปิดการขายไม่ได้","Sales & Influence"],
+ ["เรียนมาเยอะ แต่ไม่เห็นผล","สมการความสำเร็จทั้ง 4 ตัว"],
+ ["อยากเรียนจากคนที่ไปถึงแล้ว แต่ไม่มีโอกาสเข้าถึง","ประสบการณ์ 15 ปีจากชนะ"]];
+const pe=document.getElementById('usf-pains'),tally=document.getElementById('usf-tally');
+pe.innerHTML=pains.map((p,i)=>`<label class="pain"><input type="checkbox" id="usf-p${i}"><span><b>${esc(p[0])}</b><small>คลาสนี้แก้ด้วย ${esc(p[1])}</small></span></label>`).join('');
+pe.addEventListener('change',()=>{const n=pe.querySelectorAll('input:checked').length;
+  tally.className='tally'+(n?' on':'');
+  tally.innerHTML=n?`คุณติ๊กไป ${n} ข้อ ทุกข้อมีคำตอบอยู่ในสมการความสำเร็จ 4 ตัว <a href="#register" style="color:#fff;font-weight:600">จองที่นั่งเลย →</a>`:''});
+
+const pillars=[
+ ["target","Goal Setting","เป้าหมายที่ชัดจนเขียนออกมาได้",["เป้าหมายดีต้องชัดและมีกรอบเวลา","วิธีจากหนังสือ Goals! ที่ชนะใช้จริงจนได้เจอ Brian Tracy ตัวจริง","ทั้งเป้าหมายชีวิตและงาน"]],
+ ["repeat","Success Habits","นิสัยและวินัยที่พาไปถึงผลลัพธ์",["สร้างนิสัยให้สอดคล้องกับเป้าหมาย","ความคิดในหัวกำหนดอนาคต จาก Maximum Achievement","ความสำเร็จเป็นทักษะ ฝึกได้เหมือนขี่จักรยาน"]],
+ ["timer","Time Management","เวลาที่ใช้กับสิ่งที่สำคัญจริง",["จัดลำดับความสำคัญให้ถูกงาน","ลงมือทำงานสำคัญทันที แนวคิดจาก Eat That Frog","บริหารเวลาให้ได้ผล ไม่ใช่แค่ยุ่งขึ้น"]],
+ ["chat","Sales & Influence","สื่อสาร โน้มน้าว ปิดการขาย",["ธุรกิจทุกธุรกิจคือธุรกิจเกี่ยวกับคน","สื่อสารให้คนเห็นด้วย โน้มน้าวอย่างเข้าใจคน","ทักษะการขายคือตัวคูณผลลัพธ์ของอีก 3 เสา"]]];
+document.getElementById('usf-pillars').innerHTML=pillars.map(p=>`<article class="card pillar"><span class="icbox">${ic(p[0])}</span><span class="en">${esc(p[1])}</span><h3>${esc(p[2])}</h3><ul>${p[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+
+const lessons=[["Goals!","ทุกอย่างเริ่มจากหนังสือเล่มเดียว"],["Be Humble, Be Gentle.","ยิ่งอยู่สูง ยิ่งต้องถ่อมตัว"],["Wisdom is like a Wine.","ประสบการณ์ยิ่งเก็บนาน ยิ่งมีค่า"],["Anyone can teach. Your own child is the hardest.","สอนใครก็สอนได้ แต่สอนลูกตัวเองยากที่สุด"],["All businesses are People businesses.","ธุรกิจทุกธุรกิจ คือธุรกิจเกี่ยวกับคน"],["You become what you think about all the time.","ความคิดในหัวคุณ กำหนดอนาคตของคุณ"],["Success is a learnable skill.","ความสำเร็จ เป็นทักษะที่ทุกคนเรียนรู้ได้"]];
+document.getElementById('usf-lessons').innerHTML=lessons.map((l,i)=>`<figure class="lesson"><img data-usf-img="l${i+1}" alt="Lesson ${i+1} ${esc(l[0])} ${esc(l[1])}" loading="lazy" width="900" height="560"><figcaption><span class="no">Lesson ${i+1}</span><span class="q">${esc(l[0])}</span><span class="th">${esc(l[1])}</span></figcaption></figure>`).join('')
+ +`<div class="lesson cta"><svg aria-hidden="true" style="color:#fff;width:64px;height:33px;margin-bottom:14px"><use href="#logo-i"/></svg><p>ฟังเรื่องเล่าเบื้องหลังทั้ง 7 บทเรียนแบบเต็มๆ ในคลาส</p><a class="btn" href="#register">จองที่นั่งของคุณ</a></div>`;
+
+const who=[["brief","เจ้าของธุรกิจและผู้ประกอบการ","ที่อยากพาธุรกิจไปถึงเป้าในปีหน้า"],["trend","คนทำงานขายและทีมขาย","ที่อยากสื่อสารและปิดการขายได้ดีขึ้น"],["lead","ผู้บริหารและหัวหน้าทีม","ที่อยากบริหารเวลาและจัดลำดับงานให้แม่นขึ้น"],["target","คนที่ตั้งเป้าทุกปีแต่ยังไม่ถึง","และอยากสร้างวินัยให้สม่ำเสมอ"],["heart","ผู้อ่านและแฟนของ Brian Tracy","ที่อยากระลึกถึงอาจารย์ร่วมกัน"],["grad","นักเรียนเก่าของ Chana Consultant","ที่อยากต่อยอดสิ่งที่เคยเรียนมา"]];
+document.getElementById('usf-who').innerHTML=who.map(w=>`<div><span class="icbox">${ic(w[0])}</span><span><b>${esc(w[1])}</b><span>${esc(w[2])}</span></span></div>`).join('');
+
+const faq=[["คลาสจัดวันไหน ที่ไหน?","วันที่ 24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น. ที่ Grande Centre Point Ploenchit"],["มีที่นั่งกี่ที่?","จำกัด 82 ที่นั่ง ตามอายุของอาจารย์ไบรอัน"],["ค่าเข้าร่วมเท่าไหร่ และได้อะไรบ้าง?","มูลค่าเพียง 9,950 บาท และรับคลาสออนไลน์เพิ่มฟรี"],["คลาสออนไลน์ที่แถมคืออะไร?","เป็นบันทึกคลาสที่ชนะเคยสอนร่วมกับอาจารย์ไบรอัน ให้ไปทบทวนได้หลังจบงาน"],["ลงทะเบียนหรือสอบถามเพิ่มเติมได้ที่ไหน?","LINE OA @chana.w หรืออีเมล info@chanaconsultant.com"]];
+document.getElementById('usf-faq').innerHTML=faq.map(f=>`<details><summary>${esc(f[0])}${ic('plus')}</summary><p>${esc(f[1])}</p></details>`).join('');
+
+const target=new Date('2027-01-24T13:00:00+07:00').getTime(),box=document.getElementById('usf-count');
+const tick=()=>{const s=Math.max(0,Math.floor((target-Date.now())/1000));const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+ box.querySelectorAll('b').forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(2,'0'));if(s<=0)box.style.display='none'};
+tick();const usfTimer=setInterval(tick,1000);
+
+/* ===== USF registration → Google Sheet (Apps Script) → Stripe / LINE ===== */
+const USF_ENDPOINT="https://script.google.com/macros/s/AKfycbyWmD872kzMfnkxRUY3xRnJ_nZPCk2P3I8dXjlpWiufrw3AKSkWRnEhHUNw0_iLSPrI/exec";
+const USF_LINE="https://line.me/ti/g2/8q_Kmyt74PMFkw07B0m88GwXRLjN9dTz_iNm7Q?utm_source=invitation&utm_medium=link_copy&utm_campaign=default";
+/* [ราคา, ลิงก์ Stripe] — novat = ราคาปกติ, vat = ขอใบกำกับ (รวมภาษี ×1.04) */
+const USF_PRICE={
+ full:{ novat:["9,950","https://buy.stripe.com/6oU5kCcCv5NJ2cE6f0g360D"], vat:["10,348","https://buy.stripe.com/eVq5kCeKDcc718A8n8g360B"]},
+ promo:{novat:["4,950","https://buy.stripe.com/9B6aEW6e70tp7wY6f0g360C"], vat:["5,148","https://buy.stripe.com/28E4gycCv2Bx9F6eLwg360E"]}};
+const USF_CODES={"CHANA":"free","FAI":"free","CHANA50%":"promo","FAI50%":"promo","GAM50%":"promo","PINK50%":"promo"};
+const usfNorm=s=>(s||"").replace(/[\s​‌‍﻿]/g,"").toUpperCase();
+const _P=id=>document.getElementById(id);
+let USF_TIER="full";
+const _V=n=>_P('usfForm').elements[n].value.trim();
+
+function usfShow(w){ _P('usfForm').hidden=w!=='form'; _P('usf-pay-panel').hidden=w!=='pay'; _P('usf-done').hidden=w!=='done'; }
+function usfErr(id,m){ var e=_P(id); e.textContent=m; e.className='uf-err on'; }
+function usfClr(id){ _P(id).className='uf-err'; }
+function usfPrice(){
+ if(USF_TIER==='free'){ _P('usf-price').textContent='0'; _P('usf-inv-row').style.display='none'; _P('usf-tax').hidden=true;
+  _P('usf-msg').style.color='#176826'; _P('usf-msg').innerHTML='โค้ดนี้เข้าร่วม <b>ฟรี</b> — กดยืนยันลงทะเบียนได้เลย';
+  _P('usf-paybtn').textContent='ยืนยันลงทะเบียน (ฟรี)'; return; }
+ _P('usf-inv-row').style.display='flex';
+ const vat=_P('usf-invoice').checked?'vat':'novat', row=USF_PRICE[USF_TIER][vat];
+ _P('usf-price').textContent=row[0];
+ _P('usf-paybtn').textContent='ยืนยันและชำระเงิน '+row[0]+' บาท';
+ _P('usf-msg').style.color='#4D6883';
+ _P('usf-msg').textContent=(USF_TIER==='promo'?'ราคาพิเศษจากโค้ด':'ราคาปกติ')+(_P('usf-invoice').checked?' (รวมภาษี)':'');
+}
+
+/* ขั้น 1 : ตรวจข้อมูล + โค้ด → เปิด pay panel */
+_P('usf-check').addEventListener('click',function(){
+ usfClr('usf-err');
+ if(!_V('name')||!_V('email')||!_V('tel')) return usfErr('usf-err','กรุณากรอก ชื่อ-นามสกุล, Email และ เบอร์โทร ให้ครบ');
+ if(!/^\S+@\S+\.\S+$/.test(_V('email'))) return usfErr('usf-err','รูปแบบ Email ไม่ถูกต้อง');
+ if(!_P('c-pdpa').checked||!_P('c-copy').checked) return usfErr('usf-err','กรุณายอมรับเงื่อนไข PDPA และลิขสิทธิ์ก่อนดำเนินการต่อ');
+ const key=usfNorm(_V('code')), mapped=key?USF_CODES[key]:null;
+ if(key&&!mapped) return usfErr('usf-err','ไม่พบโค้ด "'+key+'" — ตรวจสอบอีกครั้ง หรือเว้นว่างไว้');
+ USF_TIER = mapped==='free'?'free':(mapped==='promo'?'promo':'full');
+ const btn=this;
+ if(USF_TIER==='free'){
+  btn.disabled=true; btn.textContent='กำลังตรวจสอบสิทธิ์...';
+  usfJsonp(USF_ENDPOINT+'?action=freecount&code='+encodeURIComponent(key),function(r){
+   btn.disabled=false; btn.textContent='ยืนยัน & ดำเนินการต่อ';
+   if(r&&r.soldOut) return usfErr('usf-err','โค้ดฟรีนี้เต็มแล้ว — กรุณาลงทะเบียนราคาปกติ');
+   usfPrice(); usfShow('pay'); _P('usf-pay-panel').scrollIntoView({block:'center'});
+  });
+  return;
+ }
+ usfPrice(); usfShow('pay'); _P('usf-pay-panel').scrollIntoView({block:'center'});
+});
+_P('usf-invoice').addEventListener('change',function(){ _P('usf-tax').hidden=!this.checked; usfPrice(); });
+_P('usf-back').addEventListener('click',function(){ usfShow('form'); _P('usfForm').scrollIntoView({block:'center'}); });
+
+/* ขั้น 2 : บันทึกลงชีต → ไป Stripe (จ่าย) หรือ แสดง LINE (ฟรี) */
+_P('usf-paybtn').addEventListener('click',function(){
+ usfClr('usf-pay-err');
+ const inv=(USF_TIER!=='free'&&_P('usf-invoice').checked);
+ var taxName='',taxId='',taxAddr='',taxBranch='';
+ if(inv){
+  taxName=_P('tax-name').value.trim(); taxId=_P('tax-id').value.trim();
+  taxAddr=_P('tax-addr').value.trim(); taxBranch=_P('tax-branch').value.trim();
+  if(!taxName||!taxId||!taxAddr||!taxBranch) return usfErr('usf-pay-err','กรุณากรอกข้อมูลใบกำกับภาษีให้ครบ');
+  if(!/^\d{13}$/.test(taxId)) return usfErr('usf-pay-err','เลขผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก');
+ }
+ const key=usfNorm(_V('code'));
+ const row = USF_TIER==='free'?["0",""]:USF_PRICE[USF_TIER][inv?'vat':'novat'];
+ const ref='SP_'+(key||'FULL')+'__USF__'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const data={ name:_V('name'),nickname:_V('nickname'),email:_V('email'),tel:_V('tel'),line:_V('line'),
+  company:_V('company'),position:_V('position'),problem:_V('problem'),code:key,price:row[0],
+  invoice:inv?'yes':'',taxName:taxName,taxId:taxId,taxAddr:taxAddr,taxBranch:taxBranch,ref:ref,
+  pdpa:'yes',copyright:'yes',media:_P('c-media').checked?'yes':'' };
+ const btn=this; btn.disabled=true; btn.textContent='กำลังบันทึก...';
+ fetch(USF_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).catch(function(){}).finally(function(){
+  if(USF_TIER==='free'){
+   _P('usf-done-msg').innerHTML='ขอบคุณที่ลงทะเบียน <b>Ultimate Success Formula</b><br>กดปุ่มด้านล่างเข้ากลุ่ม LINE OpenChat เพื่อรับรายละเอียดงาน';
+   _P('usf-done-line').href=USF_LINE; usfShow('done'); _P('usf-done').scrollIntoView({block:'center'});
+  }else{
+   var link=row[1]; link+=(link.indexOf('?')===-1?'?':'&')+'client_reference_id='+encodeURIComponent(ref);
+   window.location.href=link;
+  }
+ });
+});
+
+function usfJsonp(url,cb){
+ const cbn='usfcb_'+Date.now()+Math.floor(Math.random()*1e4);
+ const s=document.createElement('script');
+ window[cbn]=function(r){ cb(r); try{delete window[cbn];}catch(e){} s.remove(); };
+ s.onerror=function(){ cb(null); s.remove(); };
+ s.src=url+'&callback='+cbn; document.body.appendChild(s);
+}
+}
+</script>
+</div>
