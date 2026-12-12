@@ -78,7 +78,7 @@ dist/                      ← ไฟล์ "พร้อมวาง" Solid (�
 
 - ไฟล์ที่ขึ้นต้นด้วย `_` ใช้ร่วมกันทุกแบบ: `_data.js` (เนื้อหา/ข้อความทั้งหมด), `_core.js` (ฟอร์ม ราคา Stripe โปรโมโค้ด — ชุดเดียวกับหน้าขายหลัก), `_form.html`, `_base.html`, `_sprite.html` (ไอคอน)
 - `python3 build/assemble.py` → `dist/variants/<ชื่อ>-paste.txt` (วาง Solid) และ `dist/preview/<ชื่อ>.html` (ดับเบิลคลิกเปิดดู)
-- คลิปตัดเฉพาะช่วงสำคัญจาก `/media` อยู่ใน `assets/clips/` (arrival, handover, message) ฝังในไฟล์เหมือนรูป → ไฟล์วางมีขนาด ~2–2.5 MB
+- คลิปตัดเฉพาะช่วงสำคัญจาก `/media` อยู่ใน `assets/clips/` (arrival, handover, message) ฝังในไฟล์เหมือนรูป → ไฟล์วางมีขนาด ~2–2.7 MB
 
 ## หมายเหตุ
 - ราคารวมภาษี = ราคาฐาน × 1.04 (VAT 7% − หัก ณ ที่จ่าย 3%)

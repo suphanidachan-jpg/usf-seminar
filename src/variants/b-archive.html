@@ -55,16 +55,12 @@
 .usf.vb .tl-c .pair .print{margin:0}
 .usf.vb .tl-c .pair .print:nth-child(2){transform:rotate(1.2deg) translateY(14px)}
 .usf.vb .tl-c .pair .print:nth-child(1){transform:rotate(-1deg)}
-.usf.vb .tl-type{font:600 clamp(30px,3.4vw,44px)/1.2 "Poppins","Prompt",sans-serif;color:var(--navy);margin-bottom:14px}
 
 /* Brian's words */
 .usf.vb .msg{text-align:center;background:var(--navy);color:#C9D4E2;--ink:#fff}
 .usf.vb .msg h2{color:#fff;margin-bottom:clamp(26px,4vw,44px)}
-.usf.vb .letterbox{position:relative;margin:0 auto;max-width:1060px;aspect-ratio:960/316;--rad:14px;border-radius:14px;overflow:hidden;background:#000}
+.usf.vb .letterbox{position:relative;margin:0 auto;max-width:960px;aspect-ratio:16/9;--rad:14px;border-radius:14px;overflow:hidden;background:#000}
 .usf.vb .letterbox video{width:100%;height:100%;object-fit:cover}
-.usf.vb .cue{margin:26px auto 0;min-height:4.4em}
-.usf.vb .cue .th{font-size:clamp(24px,3vw,38px);font-weight:500;color:#fff;line-height:1.3}
-.usf.vb .cue .en{font:400 15px "Poppins",sans-serif;color:var(--n40);margin-top:6px}
 
 /* pains */
 .usf.vb .two{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:start}
@@ -170,7 +166,7 @@
 <section class="band white" id="story">
   <div class="wrap">
     <h2 data-r="mask">15 ปีในภาพ ชนะกับ Brian Tracy</h2>
-    <p class="lead" data-r>บิสเนสพาร์ทเนอร์ เมนเทอร์ และผู้ร่วมสอน ทุกภาพและคลิปในหน้านี้มาจากงานจริงที่ผ่านมา</p>
+    <p class="lead" data-r>พาร์ทเนอร์ทางธุรกิจ เมนเทอร์ และผู้ร่วมสอน ทุกภาพและคลิปในหน้านี้มาจากงานจริงที่ผ่านมา</p>
     <div class="tl-wrap"><i class="tl-fill" id="vb-fill"></i><ol class="tl" id="vb-tl"></ol></div>
   </div>
 </section>
@@ -183,7 +179,6 @@
       <video data-usf-video="message" muted loop playsinline preload="auto" aria-label="Brian Tracy: You can learn anything you need to learn to achieve any goal you can set for yourselves"></video>
       <button type="button" class="sound" data-sound-for="message" aria-pressed="false"><svg class="ic when-muted"><use href="#i-vol"/></svg><svg class="ic when-sound"><use href="#i-mute"/></svg><span>ฟังเสียงอาจารย์</span></button>
     </figure>
-    <p class="cue" data-cues-for="message" aria-hidden="true"><span class="th"></span><span class="en"></span></p>
     <p data-r style="max-width:560px;margin:16px auto 0">24 ม.ค. 2570 ชนะจะส่งต่อหลักคิดนี้ในคลาสระลึกถึงอาจารย์ เปิดรับ 82 ที่นั่ง เท่ากับอายุของอาจารย์</p>
   </div>
 </section>
@@ -301,11 +296,8 @@ const S=D.story,items=[
  [S[0][0],S[0][1],S[0][2],fig('stage','ชนะบนเวที มีภาพอาจารย์ไบรอันบนจอด้านหลัง','บนเวทีเดียวกัน ชนะสอนโดยมีอาจารย์ไบรอันบนจอด้านหลัง')],
  ['บนเวทีจริง','ส่งต่อเวที และเสียงปรบมือทั้งห้อง','คลิปจริงจากห้องสัมมนา ชนะเปิดเวทีก่อนส่งต่อให้อาจารย์ไบรอัน และวินาทีที่อาจารย์เดินเข้าห้อง ผู้เข้าร่วมทั้งห้องลุกขึ้นยืนปรบมือ',
   `<div class="pair">${clip('handover','ชนะส่งเวทีต่อให้อาจารย์ไบรอัน','ชนะส่งต่อเวทีให้อาจารย์')}${clip('arrival','อาจารย์ไบรอันเดินเข้าห้องสัมมนา ผู้เข้าร่วมลุกขึ้นปรบมือ','ทั้งห้องลุกขึ้นปรบมือ')}</div>`],
- [S[1][0],S[1][1],S[1][2],`<div class="tl-type" aria-hidden="true">Hà Nội<br>Sài Gòn</div>`],
- [S[2][0],S[2][1],S[2][2],fig(S[2][3],S[2][4],S[2][4])],
- [S[3][0],S[3][1],S[3][2],fig(S[3][3],S[3][4],S[3][4])],
- [S[4][0],S[4][1],S[4][2],fig(S[4][3],S[4][4],S[4][4])],
- [S[5][0],S[5][1],S[5][2],fig(S[5][3],S[5][4],'In loving memory')]];
+ // the rest of D.story in order; items without a photo (the 24 Jan seminar) are told elsewhere on the page
+ ...S.slice(1).filter(s=>s[3]).map(s=>[s[0],s[1],s[2],fig(s[3],s[4],s[3]==='memorial'?'In loving memory':s[4])])];
 const tl=_P('vb-tl'),fill=_P('vb-fill');
 tl.innerHTML=items.map(t=>`<li class="tl-i"><span class="tl-tag">${esc(t[0])}</span><span class="tl-dot" aria-hidden="true"></span><div class="tl-c">${t[3]}<h3 data-r>${esc(t[1])}</h3><p data-r>${esc(t[2])}</p></div></li>`).join('');
 const tli=[...tl.children];

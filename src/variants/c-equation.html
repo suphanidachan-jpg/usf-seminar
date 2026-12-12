@@ -74,11 +74,8 @@
 
 /* where the formula comes from */
 .usf.vc .src{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:40px}
-.usf.vc .letterbox{position:relative;margin:0;aspect-ratio:960/316;border-radius:22px;--rad:22px;overflow:hidden;background:#000}
+.usf.vc .letterbox{position:relative;margin:0;aspect-ratio:16/9;border-radius:22px;--rad:22px;overflow:hidden;background:#000}
 .usf.vc .letterbox video{width:100%;height:100%;object-fit:cover}
-.usf.vc .cue{margin:20px 0 0;min-height:4.2em}
-.usf.vc .cue .th{font-size:clamp(22px,2.6vw,34px);font-weight:500;color:#fff;line-height:1.3}
-.usf.vc .cue .en{font:400 15px "Poppins",sans-serif;color:var(--n40);margin-top:6px}
 .usf.vc .creds{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 .usf.vc .creds li{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.5}
 .usf.vc .creds b{display:block;color:#fff;font-weight:600;font-size:16px}
@@ -194,7 +191,7 @@
     <aside class="live" data-r style="--d:200ms" aria-live="polite">
       <span class="live-k">สมการของคุณ</span>
       <div class="mini" id="vc-mini"></div>
-      <p class="live-msg" id="vc-msg">ติ๊กปัญหาทางซ้าย แล้วตัวที่เกี่ยวข้องจะสว่างขึ้น</p>
+      <p class="live-msg" id="vc-msg">ติ๊กปัญหาที่ตรงกับคุณ แล้วตัวที่เกี่ยวข้องจะสว่างขึ้น</p>
     </aside>
   </div>
 </section>
@@ -220,10 +217,9 @@
           <video data-usf-video="message" muted loop playsinline preload="auto" aria-label="Brian Tracy: You can learn anything you need to learn to achieve any goal you can set for yourselves"></video>
           <button type="button" class="sound" data-sound-for="message" aria-pressed="false"><svg class="ic when-muted"><use href="#i-vol"/></svg><svg class="ic when-sound"><use href="#i-mute"/></svg><span>ฟังเสียงอาจารย์</span></button>
         </figure>
-        <p class="cue" data-cues-for="message" aria-hidden="true"><span class="th"></span><span class="en"></span></p>
       </div>
       <ul class="creds" data-r="stagger">
-        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>15 ปีกับ Brian Tracy</b>บิสเนสพาร์ทเนอร์ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>15 ปีกับ Brian Tracy</b>พาร์ทเนอร์ทางธุรกิจ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></li>
         <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ</b>Success Formula ออกจากถ้ำนั้นซะ และร่วมออกแบบหลักสูตรออนไลน์ Ultimate Success Formula</span></li>
         <li><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ผู้ก่อตั้ง Chana Consultant</b>ผู้จัดสัมมนา B.A.N.K.® และ Neuro Selling</span></li>
       </ul>
@@ -357,7 +353,7 @@ _P('usf-pains').addEventListener('change',()=>{const lit=new Set();let chana=fal
  _P('usf-pains').querySelectorAll('.pain').forEach(l=>{if(!l.querySelector('input').checked)return;const p=+l.dataset.p;if(p===-1)[0,1,2,3].forEach(n=>lit.add(n));else if(p===-2)chana=true;else lit.add(p)});
  mt.forEach(t=>t.classList.toggle('lit',lit.has(+t.dataset.n)));
  const names=[...lit].sort().map(n=>D.pillars[n][2]);
- msg.innerHTML=!lit.size&&!chana?'ติ๊กปัญหาทางซ้าย แล้วตัวที่เกี่ยวข้องจะสว่างขึ้น'
+ msg.innerHTML=!lit.size&&!chana?'ติ๊กปัญหาที่ตรงกับคุณ แล้วตัวที่เกี่ยวข้องจะสว่างขึ้น'
   :(lit.size?`ปัญหาของคุณอยู่ที่ <b>${names.join(', ')}</b> คลาสนี้สอนครบทั้ง 4 ตัว`:'')+(chana?`${lit.size?' และ':''}คุณจะได้เรียนจากประสบการณ์ 15 ปีของชนะกับอาจารย์ไบรอันโดยตรง`:'')});
 requestAnimationFrame(moveInk);if(document.fonts)document.fonts.ready.then(moveInk);
 }

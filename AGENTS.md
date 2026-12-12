@@ -29,7 +29,7 @@ The person does the paste. The agent's part ends when it hands over the file pat
 1. Build as above.
 2. Hand over `dist/variants/<name>-paste.txt` (or `dist/salespage-paste.txt` for the live page). The person copies the whole file into the USF page's Custom HTML element in Solid, then clicks Save and Publish.
 
-Variant paste files are 2–2.5 MB because the clips are embedded. Solid's size limit for one element is untested. If Solid refuses the paste or cuts it short, report that to the person. Hosting the clips elsewhere is their decision.
+Variant paste files are 2–2.7 MB because the clips are embedded. Solid's size limit for one element is untested. If Solid refuses the paste or cuts it short, report that to the person. Hosting the clips elsewhere is their decision.
 
 ## Editing a variant
 
@@ -57,4 +57,4 @@ Variant paste files are 2–2.5 MB because the clips are embedded. Solid's size 
 - New clips in `assets/clips/`, each cut to its key moment from Chana's footage:
   - `arrival.mp4`: the room stands and applauds as Brian Tracy enters. Source `818696649.359763.mp4`, 10.0–22.4 s, muted.
   - `handover.mp4`: Chana opens the stage and hands over to Brian Tracy. Source `818696649.500962.mp4`, 21.4–26.8 s, muted.
-  - `message.mp4`: Brian Tracy's message, with sound. Cropped to remove the burned-in subtitles and the "TO ACHIVE ANY GOAL" typo. Source `818696650.415090.mp4`, 9.62–15.85 s.
+  - `message.mp4`: Brian Tracy's message, with sound, full 16:9 frame. The source's own Thai subtitles and yellow captions are burned in, including its "TO ACHIVE ANY GOAL" typo; showing his body means keeping them, so the page adds no caption of its own. Source `818696650.415090.mp4`, 9.62–15.85 s.
