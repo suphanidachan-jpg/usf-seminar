@@ -22,7 +22,6 @@ const D={
  /* 15 years, in order. Dates and names come from the event posters in /media; undated items carry no year on purpose */
  story:[
   ["ทุกปีที่อาจารย์มาเอเชีย","สอนคลาสคู่กันบนเวทีเดียว","ชนะเป็นทั้งบิสเนสพาร์ทเนอร์ เมนเทอร์ และผู้ร่วมสอน ในคลาสที่อาจารย์ไบรอันมาเปิดในภูมิภาคนี้","l1","ภาพหมู่ผู้เข้าร่วมคลาส Brian Tracy International"],
-  ["มี.ค. 2018","Business Success Summit ฮานอย และไซ่ง่อน","ชนะ วนิชพันธุ์ ขึ้นพูดในไลน์อัปวิทยากรเดียวกับ Brian Tracy ทั้ง 2 เมือง","",""],
   ["5–7 มิ.ย. 2020","Unstoppable Virtual Live Summit","สัมมนาออนไลน์ 3 วันที่มี Brian Tracy ร่วมเป็นวิทยากร จัดโดย Ultimate Success และมี Bangkok Post เป็นมีเดียพาร์ทเนอร์","broadcast","ชนะระหว่างถ่ายทอดสด Unstoppable Virtual Live Summit"],
   ["2020","Ultimate Success Formula ฉบับออนไลน์","ชนะและอาจารย์ไบรอันสอนร่วมกันผ่านออนไลน์ บันทึกคลาสนี้คือของแถมที่คุณจะได้รับ","l7","คลาสออนไลน์ที่ชนะสอนร่วมกับอาจารย์ไบรอัน"],
   ["หนังสือ","Success Formula ออกจากถ้ำนั้นซะ","หนังสือที่ชนะเขียนร่วม และเซ็นส่งต่อให้ผู้อ่านด้วยประโยค Be Your Best!","books","หนังสือ Success Formula พร้อมลายเซ็นของชนะ"],
