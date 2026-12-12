@@ -18,6 +18,12 @@ var SHEET_ID = '1nhIMA-T-dMvl6KcChA3l7ZE9CRyWi8eE62nNLY9e3xg';
 var TAB      = 'Sheet1';
 var TZ       = 'Asia/Bangkok';
 
+/* GHL / Solid — ติดแท็ก usf เมื่อ "ยืนยันแล้ว" (ฟรี หรือ จ่าย Stripe สำเร็จ) → dashboard นับจากแท็กนี้
+   *** ใส่ GHL_TOKEN ใน Script Properties (Project Settings → Script properties) อย่า hardcode ในโค้ด (รีโปเป็น public) ***
+   ถ้ายังไม่ใส่ token → ระบบข้ามการติดแท็ก (ไม่ error) ยังเขียนลงชีตปกติ */
+var GHL_LOCATION_ID = '1kjoVEGRirKCa6mGsKU0';   // location ของ Chana (override ได้ที่ Script Properties ชื่อเดียวกัน)
+var GHL_TAG         = 'usf';
+
 /* โค้ดฟรี + โควตา (null = ไม่จำกัด) — ให้ตรงกับหน้าขาย */
 var FREE_CODES  = { 'CHANA': null, 'FAI': null };
 /* โค้ดลดราคา (ไว้ validate ฝั่ง server เผื่ออยาก) */
@@ -114,6 +120,7 @@ function handleRegister_(p) {
     if (p.tel)   sh.getRange(r, COL.tel).setNumberFormat('@').setValue(String(p.tel));
     if (p.taxId) sh.getRange(r, COL.taxId).setNumberFormat('@').setValue(String(p.taxId));
 
+    if (isFree) ghlTagUsf_(p.name, p.email, p.tel);   // ฟรี = ยืนยันแล้ว → ติดแท็ก usf ทันที (จ่ายเงิน → ติดตอน Stripe webhook)
     return _json({ ok:true, free:isFree, rowNo:r });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
@@ -139,6 +146,7 @@ function handleStripe_(ev) {
       sh.getRange(r, COL.paidAt).setValue(now_());
       sh.getRange(r, COL.paidAmt).setValue(amount);
       if (email && !data[i][COL.email-1]) sh.getRange(r, COL.email).setValue(email);
+      ghlTagUsf_(data[i][COL.name-1], data[i][COL.email-1] || email, data[i][COL.tel-1]);  // จ่ายสำเร็จ → ติดแท็ก usf
       return _json({ ok:true, matchedRow:r, ref:ref, amount:amount });
     }
   }
@@ -155,6 +163,34 @@ function countFreeUses_(code) {
   return n;
 }
 function yn_(v){ return (v === 'yes' || v === '1' || v === 'true' || v === 'on' || v === 'ใช่') ? 'ยินยอม' : ''; }
+
+/* ---------- GHL : upsert contact + ติดแท็ก usf ----------
+   dedup ด้วย email/phone (GHL upsert รวมให้เอง) · ข้ามเงียบๆ ถ้ายังไม่มี GHL_TOKEN */
+function ghlTagUsf_(name, email, tel) {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty('GHL_TOKEN');
+  if (!token) return;                 // ยังไม่ตั้ง token → ข้าม (ไม่ error)
+  if (!email && !tel) return;         // ไม่มี key ให้ dedup → ข้าม
+  var loc   = props.getProperty('GHL_LOCATION_ID') || GHL_LOCATION_ID;
+  var parts = String(name || '').trim().split(/\s+/);
+  var body  = { locationId: loc, tags: [GHL_TAG], source: 'USF Seminar' };
+  if (parts[0]) { body.firstName = parts.shift(); body.lastName = parts.join(' '); }
+  if (email) body.email = String(email).trim();
+  if (tel)   body.phone = String(tel).trim();
+  try {
+    UrlFetchApp.fetch('https://services.leadconnectorhq.com/contacts/upsert', {
+      method: 'post', contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + token, 'Version': '2021-07-28' },
+      payload: JSON.stringify(body), muteHttpExceptions: true
+    });
+  } catch (e) { /* ไม่ให้ GHL ล่มกระทบการเขียนชีต */ }
+}
+
+/* รันเองใน editor เพื่อเทสว่า token/location ถูก (ดู Execution log) */
+function testGhlTag() {
+  ghlTagUsf_('USF Test', 'usf-ghl-test@example.com', '0800000000');
+  Logger.log('ส่ง upsert แล้ว — เช็กใน GHL ว่ามี contact tag usf (ลบ test ออกได้)');
+}
 
 function _json(obj, callback) {
   var txt = JSON.stringify(obj);
