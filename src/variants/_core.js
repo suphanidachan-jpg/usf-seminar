@@ -128,13 +128,6 @@ seen(R.querySelectorAll('svg.ic'),el=>el.classList.add('on'),.001);
 const vids=R.querySelectorAll('video[data-usf-video]');
 const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!RM)v.play().catch(()=>{})}else v.pause()}),{threshold:.3}):null;
 vids.forEach(v=>{v.muted=true;if(RM)v.controls=true;if(vio)vio.observe(v)});
-R.querySelectorAll('[data-cues-for]').forEach(box=>{const k=box.dataset.cuesFor,v=R.querySelector(`video[data-usf-video="${k}"]`),cues=D.cues[k];if(!v||!cues)return;
- const th=box.querySelector('.th'),en=box.querySelector('.en');let cur=-1;
- const upd=()=>{let i=0;cues.forEach((c,j)=>{if(v.currentTime>=c[0])i=j});
-  if(i!==cur){cur=i;th.textContent=cues[i][1];en.textContent=cues[i][2];
-   if(!RM&&box.animate)box.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:550,easing:'cubic-bezier(.16,1,.3,1)'})}
-  if(!v.paused)requestAnimationFrame(upd)};
- v.addEventListener('play',()=>requestAnimationFrame(upd));v.addEventListener('seeked',upd);upd()});
 R.querySelectorAll('[data-sound-for]').forEach(b=>{const v=R.querySelector(`video[data-usf-video="${b.dataset.soundFor}"]`);if(!v)return;
  b.addEventListener('click',()=>{const on=v.muted;v.muted=!on;b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'ปิดเสียง':'ฟังเสียงอาจารย์';
   if(on){v.currentTime=0;v.play().catch(()=>{})}})});
