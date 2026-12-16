@@ -1,7 +1,7 @@
 /* ===== shared behaviour: lists, countdown, registration → Sheet → Stripe/LINE, motion ===== */
 const pe=_P('usf-pains'),tally=_P('usf-tally');
 if(pe){
- pe.innerHTML=D.pains.map((p,i)=>`<label class="pain" data-p="${p[1]}"><input type="checkbox" id="usf-p${i}"><span class="box"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span><b>${esc(p[0])}</b><small>คลาสนี้แก้ด้วย ${esc(painFix(p[1]))}</small></span></label>`).join('');
+ pe.innerHTML=D.pains.map((p,i)=>`<label class="pain" data-p="${p[2]}"><input type="checkbox" id="usf-p${i}"><span class="box"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></label>`).join('');
  pe.addEventListener('change',()=>{const n=pe.querySelectorAll('input:checked').length;
   tally.className='tally'+(n?' on':'');
   tally.innerHTML=n?`คุณติ๊กไป ${n} ข้อ ทุกข้อมีคำตอบอยู่ในสมการความสำเร็จ 4 ตัว <a href="#register">จองที่นั่งเลย</a>`:''});
@@ -36,15 +36,14 @@ function usfShow(w){ _P('usfForm').hidden=w!=='form'; _P('usf-pay-panel').hidden
 function usfErr(id,m){ var e=_P(id); e.textContent=m; e.className='uf-err'; void e.offsetWidth; e.className='uf-err on'; }
 function usfClr(id){ _P(id).className='uf-err'; }
 function usfPrice(){
- if(USF_TIER==='free'){ _P('usf-price').textContent='0'; _P('usf-inv-row').style.display='none'; _P('usf-tax').hidden=true;
+ if(USF_TIER==='free'){ _P('usf-price').textContent='0';
   _P('usf-msg').style.color='#176826'; _P('usf-msg').innerHTML='โค้ดนี้เข้าร่วม <b>ฟรี</b> — กดยืนยันลงทะเบียนได้เลย';
   _P('usf-paybtn').textContent='ยืนยันลงทะเบียน (ฟรี)'; return; }
- _P('usf-inv-row').style.display='flex';
- const vat=_P('usf-invoice').checked?'vat':'novat', row=USF_PRICE[USF_TIER][vat];
+ const row=USF_PRICE[USF_TIER].novat;
  _P('usf-price').textContent=row[0];
  _P('usf-paybtn').textContent='ยืนยันและชำระเงิน '+row[0]+' บาท';
  _P('usf-msg').style.color='#4D6883';
- _P('usf-msg').textContent=(USF_TIER==='promo'?'ราคาพิเศษจากโค้ด':'ราคาปกติ')+(_P('usf-invoice').checked?' (รวมภาษี)':'');
+ _P('usf-msg').textContent=(USF_TIER==='promo'?'ราคาพิเศษจากโค้ด':'ราคาปกติ');
 }
 
 /* ขั้น 1 : ตรวจข้อมูล + โค้ด → เปิด pay panel */
@@ -52,7 +51,6 @@ _P('usf-check').addEventListener('click',function(){
  usfClr('usf-err');
  if(!_V('name')||!_V('email')||!_V('tel')) return usfErr('usf-err','กรุณากรอก ชื่อ-นามสกุล, Email และ เบอร์โทร ให้ครบ');
  if(!/^\S+@\S+\.\S+$/.test(_V('email'))) return usfErr('usf-err','รูปแบบ Email ไม่ถูกต้อง');
- if(!_P('c-pdpa').checked||!_P('c-copy').checked) return usfErr('usf-err','กรุณายอมรับเงื่อนไข PDPA และลิขสิทธิ์ก่อนดำเนินการต่อ');
  const key=usfNorm(_V('code')), mapped=key?USF_CODES[key]:null;
  if(key&&!mapped) return usfErr('usf-err','ไม่พบโค้ด "'+key+'" — ตรวจสอบอีกครั้ง หรือเว้นว่างไว้');
  USF_TIER = mapped==='free'?'free':(mapped==='promo'?'promo':'full');
@@ -68,27 +66,18 @@ _P('usf-check').addEventListener('click',function(){
  }
  usfPrice(); usfShow('pay'); _go('usf-pay-panel');
 });
-_P('usf-invoice').addEventListener('change',function(){ _P('usf-tax').hidden=!this.checked; usfPrice(); });
 _P('usf-back').addEventListener('click',function(){ usfShow('form'); _go('usfForm'); });
 
 /* ขั้น 2 : บันทึกลงชีต → ไป Stripe (จ่าย) หรือ แสดง LINE (ฟรี) */
 _P('usf-paybtn').addEventListener('click',function(){
  usfClr('usf-pay-err');
- const inv=(USF_TIER!=='free'&&_P('usf-invoice').checked);
- var taxName='',taxId='',taxAddr='',taxBranch='';
- if(inv){
-  taxName=_P('tax-name').value.trim(); taxId=_P('tax-id').value.trim();
-  taxAddr=_P('tax-addr').value.trim(); taxBranch=_P('tax-branch').value.trim();
-  if(!taxName||!taxId||!taxAddr||!taxBranch) return usfErr('usf-pay-err','กรุณากรอกข้อมูลใบกำกับภาษีให้ครบ');
-  if(!/^\d{13}$/.test(taxId)) return usfErr('usf-pay-err','เลขผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก');
- }
  const key=usfNorm(_V('code'));
- const row = USF_TIER==='free'?["0",""]:USF_PRICE[USF_TIER][inv?'vat':'novat'];
+ const row = USF_TIER==='free'?["0",""]:USF_PRICE[USF_TIER].novat;
  const ref='SP_'+(key||'FULL')+'__USF__'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  const data={ name:_V('name'),nickname:_V('nickname'),email:_V('email'),tel:_V('tel'),line:_V('line'),
   company:_V('company'),position:_V('position'),problem:_V('problem'),code:key,price:row[0],
-  invoice:inv?'yes':'',taxName:taxName,taxId:taxId,taxAddr:taxAddr,taxBranch:taxBranch,ref:ref,
-  pdpa:'yes',copyright:'yes',media:_P('c-media').checked?'yes':'' };
+  invoice:'',taxName:'',taxId:'',taxAddr:'',taxBranch:'',ref:ref,
+  pdpa:'yes',copyright:'yes',media:'' };
  const btn=this; btn.disabled=true; btn.textContent='กำลังบันทึก...';
  fetch(USF_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).catch(function(){}).finally(function(){
   if(USF_TIER==='free'){

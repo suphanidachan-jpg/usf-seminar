@@ -16,12 +16,9 @@
       <div class="uf"><label for="uf-prob">ปัญหาที่อยากปรึกษาวิทยากร (ถ้ามี)</label><textarea id="uf-prob" name="problem" rows="2"></textarea></div>
       <div class="uf"><label for="usf-promo">Promo Code <span style="color:#4b5565;font-weight:400">(ถ้ามี)</span></label><input id="usf-promo" name="code" type="text" autocapitalize="characters" placeholder="มีโค้ดใส่ที่นี่ (เว้นว่างได้)"></div>
 
-      <label class="uf-chk"><input type="checkbox" id="c-pdpa"><span>ข้าพเจ้ายินยอมให้ Chana Consultant Co., Ltd. เก็บ ใช้ และประมวลผลข้อมูลส่วนบุคคล เพื่อลงทะเบียนและติดต่อเรื่องสัมมนา ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) <span class="rq">*</span></span></label>
-      <label class="uf-chk"><input type="checkbox" id="c-copy"><span>ข้าพเจ้ารับทราบว่าเนื้อหา/เอกสาร/สื่อการสอนในสัมมนาเป็นลิขสิทธิ์ของบริษัท จะไม่บันทึกภาพ/เสียง/วิดีโอ หรือทำซ้ำ/เผยแพร่ โดยไม่ได้รับอนุญาต <span class="rq">*</span></span></label>
-      <label class="uf-chk"><input type="checkbox" id="c-media"><span>ยินยอมให้ถ่ายภาพ/บันทึกวิดีโอระหว่างงาน เพื่อประชาสัมพันธ์กิจกรรม (ไม่บังคับ)</span></label>
-
       <div id="usf-err" class="uf-err" role="alert"></div>
       <button type="button" class="btn" id="usf-check" style="margin-top:6px">ยืนยัน &amp; ดำเนินการต่อ</button>
+      <p style="font-size:12.5px;color:#8a97a5;text-align:center;margin:12px 0 0;line-height:1.5">การกดลงทะเบียนถือว่ายอมรับให้ Chana Consultant เก็บและใช้ข้อมูลเพื่อติดต่อเรื่องสัมมนา (PDPA) และรับทราบว่าเนื้อหาสัมมนาเป็นลิขสิทธิ์ของบริษัท</p>
     </form>
 
     <div id="usf-pay-panel" hidden style="margin-top:22px">
@@ -29,15 +26,7 @@
       <div class="amt" style="margin:2px 0"><span id="usf-price">9,950</span> <small>บาท</small></div>
       <div id="usf-msg" style="font-size:14px;color:#4D6883;margin-bottom:14px;min-height:1.1em"></div>
 
-      <label id="usf-inv-row" class="uf-chk" style="margin-bottom:10px"><input type="checkbox" id="usf-invoice"><span>ขอใบกำกับภาษี <span style="color:#4D6883;font-size:13px">(ราคารวมภาษี · +VAT 7% − หัก ณ ที่จ่าย 3%)</span></span></label>
-      <div id="usf-tax" hidden>
-        <div class="uf"><label for="tax-name">ชื่อบริษัท (ออกใบกำกับภาษี) <span class="rq">*</span></label><input id="tax-name" type="text"></div>
-        <div class="uf"><label for="tax-id">เลขประจำตัวผู้เสียภาษี 13 หลัก <span class="rq">*</span></label><input id="tax-id" type="text" inputmode="numeric" maxlength="13"></div>
-        <div class="uf"><label for="tax-addr">ที่อยู่สำหรับออกใบกำกับภาษี <span class="rq">*</span></label><textarea id="tax-addr" rows="2"></textarea></div>
-        <div class="uf"><label for="tax-branch">สำนักงานใหญ่ / สาขา <span class="rq">*</span></label><input id="tax-branch" type="text" placeholder="เช่น สำนักงานใหญ่ หรือ สาขา 00001"></div>
-      </div>
-
-      <p style="font-size:14px;color:#4b5565;margin:4px 0 14px">ชำระได้ทั้ง <b>โอนเงิน</b> และ <b>บัตรเครดิต/เดบิต</b> ในหน้าถัดไป อย่างปลอดภัย</p>
+      <p style="font-size:14px;color:#4b5565;margin:4px 0 14px">ชำระได้ทั้ง <b>โอนเงิน</b> และ <b>บัตรเครดิต/เดบิต</b> ในหน้าถัดไป อย่างปลอดภัย<br><span style="font-size:13px;color:#8a97a5">ต้องการใบกำกับภาษี? ชำระเงินเสร็จแล้วแจ้งทีมงานทาง LINE OA @chana.w ได้เลย</span></p>
       <div id="usf-pay-err" class="uf-err" role="alert"></div>
       <button type="button" class="btn" id="usf-paybtn">ยืนยันและชำระเงิน</button>
       <button type="button" class="back" id="usf-back">‹ กลับไปแก้ข้อมูล</button>

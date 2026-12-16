@@ -1,4 +1,4 @@
-<!--@media arrival message handover dinner1 dinner2 broadcast books memorial l1 l2 l3 l4 l5 l6 l7-->
+<!--@media arrival message handover dinner1 dinner2-->
 <!-- ===== USF Sales Page · Variant A "The Stage" · วางทั้งก้อนใน Custom HTML/Javascript element
   IDEA: ห้องสัมมนาที่ไฟเพิ่งเปิด สปอตไลต์ฉายลงบนฟุตเทจจริงตอนอาจารย์ไบรอันเดินเข้าห้องและทั้งห้องลุกขึ้นปรบมือ
   สีกรมท่าลึกของแบรนด์เป็นพื้นทั้งหน้า ตัวหนังสือบาง ใหญ่ สงบ แบบงานระลึกถึง
@@ -156,7 +156,7 @@
   <div class="hero-copy">
     <p class="kick" data-r="fade" style="--d:900ms">Ultimate Success Formula Seminar<br>คลาสระลึกถึงอาจารย์ไบรอัน เทรซี่</p>
     <h1 data-r="mask" style="--d:1050ms"><span class="ph">อยากประสบความสำเร็จ</span> <span class="ph">ก็ต้องเรียนรู้จาก</span><span class="ph">คนที่ประสบความสำเร็จ</span></h1>
-    <p class="sub" data-r style="--d:1300ms">เรียน <b>สมการความสำเร็จ 4 ตัว</b> ที่ทุกคนเรียนรู้ได้ จากประสบการณ์ 15 ปีที่ชนะ วนิชพันธุ์ ทำงานร่วมกับ Brian Tracy</p>
+    <p class="sub" data-r style="--d:1300ms">สำหรับเจ้าของธุรกิจและผู้บริหารที่ <b>ตั้งเป้าแล้วอยากไปให้ถึงจริง</b> — เรียน <b>สมการความสำเร็จ 4 ตัว</b> (ตั้งเป้า · สร้างวินัย · บริหารเวลา · ปิดการขาย) จากคนที่ทำงานเคียงข้าง Brian Tracy มาเอง</p>
     <div class="hero-cta" data-r style="--d:1450ms">
       <a class="btn light" href="#register">จองที่นั่งของคุณ</a>
       <span class="seat"><svg class="ic"><use href="#i-ticket"/></svg>จำกัดเพียง <b>82</b> ที่นั่ง ตามอายุของอาจารย์</span>
@@ -187,13 +187,14 @@
   <div class="wrap two">
     <div>
       <h2 data-r="mask">คุณเป็นแบบนี้อยู่ไหม?</h2>
-      <p class="lead" data-r>คนส่วนใหญ่ไม่ได้พลาดเพราะขาดความตั้งใจ แต่ติดอยู่ในเรื่องเหล่านี้ ซึ่งแต่ละข้อตรงกับเสาหลักหนึ่งของสมการความสำเร็จพอดี ติ๊กข้อที่ตรงกับคุณได้เลย</p>
+      <p class="lead" data-r>ไม่ใช่เพราะคุณไม่เก่งหรือไม่พยายามมากพอ แต่เพราะยังขาด “ระบบ” ที่พาไปถึง ลองอ่านดูว่าข้อไหนคือคุณ แล้วติ๊กไว้ — ทุกข้อมีคำตอบอยู่ในคลาสนี้</p>
     </div>
     <div data-r>
       <div class="pains" id="usf-pains"></div>
       <div class="tally" id="usf-tally" aria-live="polite"></div>
     </div>
   </div>
+  <div class="wrap" style="text-align:center;padding-top:30px"><a class="btn light" href="#register" data-r>ทุกข้อที่คุณติ๊ก มีคำตอบในคลาสนี้ — จองที่นั่งเลย</a></div>
 </section>
 
 <!-- FORMULA -->
@@ -208,22 +209,9 @@
   </div>
 </section>
 
-<!-- 15 YEARS -->
-<section class="band">
-  <div class="wrap">
-    <div class="tl-head">
-      <div>
-        <h2 data-r="mask">15 ปีบนเวทีเดียวกับ Brian Tracy</h2>
-        <p class="lead" data-r>พาร์ทเนอร์ทางธุรกิจ เมนเทอร์ และผู้ร่วมสอน ไล่เรียงจากงานจริงที่ผ่านมา</p>
-      </div>
-      <div class="rail-nav" data-r>
-        <button type="button" class="rbtn" data-rail="-1" aria-label="เลื่อนย้อนกลับ"><svg class="ic"><use href="#i-left"/></svg></button>
-        <button type="button" class="rbtn" data-rail="1" aria-label="เลื่อนต่อ"><svg class="ic"><use href="#i-arrow"/></svg></button>
-      </div>
-    </div>
-    <div class="rail" id="va-rail" tabindex="0" aria-label="ไทม์ไลน์ 15 ปี"></div>
-    <div class="rail-bar" aria-hidden="true"><i id="va-bar"></i></div>
-  </div>
+<!-- CTA -->
+<section class="band" style="padding-top:40px;padding-bottom:0">
+  <div class="wrap" style="text-align:center"><a class="btn light" href="#register" data-r>เริ่มเปลี่ยนผลลัพธ์ปีหน้า — จองที่นั่ง 1 ใน 82</a></div>
 </section>
 
 <!-- OFF STAGE -->
@@ -235,31 +223,23 @@
     </div>
     <div>
       <blockquote data-r="mask">"อยากประสบความสำเร็จ ก็ต้องเรียนรู้จากคนที่ประสบความสำเร็จ แล้วทำตามที่เขาทำซะ"<cite>Brian Tracy</cite></blockquote>
-      <p data-r>แนวคิดง่ายๆ ที่อาจารย์ไบรอันใช้เอง จนก้าวหน้าในอาชีพการขายขึ้นเรื่อยๆ ไปถึงระดับผู้จัดการและผู้บริหาร</p>
-      <p data-r>คลาสนี้ส่งต่อแนวคิดเดียวกัน ผ่านประสบการณ์ทั้งบนเวทีและนอกเวทีที่ชนะได้เรียนจากอาจารย์ และเปิดรับเพียง <b style="color:#fff">82 ที่นั่ง เท่ากับอายุของอาจารย์</b></p>
+      <p data-r>คลาสนี้คือการส่งต่อสิ่งที่ชนะ วนิชพันธุ์ ได้เรียนตรงจากอาจารย์ไบรอัน เปิดรับเพียง <b style="color:#fff">82 ที่นั่ง เท่ากับอายุของอาจารย์</b></p>
       <ul class="creds" data-r="stagger">
-        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>15 ปีกับ Brian Tracy</b>พาร์ทเนอร์ทางธุรกิจ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></li>
-        <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ</b>Success Formula ออกจากถ้ำนั้นซะ และร่วมออกแบบหลักสูตรออนไลน์ Ultimate Success Formula</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>ทำงานเคียงข้าง Brian Tracy</b>พาร์ทเนอร์ทางธุรกิจ เมนเทอร์ และสอนคลาสคู่กันทุกปีที่อาจารย์มาเอเชีย</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ</b>Success Formula และผู้ร่วมออกแบบหลักสูตร Ultimate Success Formula</span></li>
         <li><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ผู้ก่อตั้ง Chana Consultant</b>ผู้จัดสัมมนา B.A.N.K.® และ Neuro Selling</span></li>
       </ul>
+      <a class="btn light" href="#register" data-r style="margin-top:28px">เรียนตรงจากประสบการณ์จริง — ล็อกที่นั่งของคุณ</a>
     </div>
   </div>
 </section>
 
-<!-- LESSONS -->
-<section class="band">
-  <div class="wrap">
-    <h2 data-r="mask">7 บทเรียนที่ผมได้จากการร่วมงานกับ Brian Tracy</h2>
-    <p class="lead" data-r>ไม่ใช่แค่ทฤษฎีจากหนังสือ แต่คือสิ่งที่เห็นกับตาจากการทำงานและสอนบนเวทีเดียวกัน ในคลาสคุณจะได้ฟังเรื่องเล่าเบื้องหลังแบบเต็มๆ</p>
-    <div class="ls" id="va-ls" data-r></div>
-  </div>
-</section>
-
 <!-- WHO -->
-<section class="band" style="padding-top:0">
+<section class="band">
   <div class="wrap">
     <h2 data-r="mask">ถ้าคุณเป็น<span style="white-space:nowrap">หนึ่งในนี้</span> คลาสนี้ทำมาเพื่อคุณ</h2>
     <ul class="who" id="usf-who" data-r="stagger" style="margin-top:36px"></ul>
+    <div style="text-align:center;margin-top:34px"><a class="btn light" href="#register" data-r>ใช่คุณไหม? เปิดรับแค่ 82 ที่นั่ง — จองเลย</a></div>
   </div>
 </section>
 
@@ -276,7 +256,7 @@
         <h3>สิ่งที่คุณได้รับ</h3>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสด 5 ชั่วโมง</b> สมการความสำเร็จครบทั้ง 4 เสาหลัก</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span><b>เรื่องเล่าเบื้องหลัง 7 บทเรียน</b> จาก 15 ปีที่ทำงานร่วมกับ Brian Tracy</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>เรื่องเล่าเบื้องหลังจากการทำงานกับ Brian Tracy</b> ประสบการณ์จริงบนเวทีเดียวกัน</span></li>
           <li><svg class="ic"><use href="#i-play"/></svg><span><b>ฟรี คลาสออนไลน์</b> บันทึกคลาสที่ชนะสอนร่วมกับอาจารย์ไบรอัน ไว้ทบทวนหลังจบงาน</span></li>
           <li><svg class="ic"><use href="#i-cal"/></svg><span>24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น.</span></li>
           <li><svg class="ic"><use href="#i-pin"/></svg><span>Grande Centre Point Ploenchit</span></li>
@@ -328,28 +308,6 @@ pan.innerHTML=D.pillars.map((p,i)=>`<article class="pl" data-n="${i}"><span clas
 const terms=[...eq.querySelectorAll('li[data-n]')],pls=[...pan.children];
 const light=n=>{terms.forEach(t=>{const k=+t.dataset.n;t.classList.toggle('on',k<=n);t.classList.toggle('now',k===n)});pls.forEach((p,k)=>p.classList.toggle('now',k===n));eq.classList.toggle('done',n===3)};
 if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)light(+e.target.dataset.n)}),{rootMargin:'-45% 0px -45% 0px'});pls.forEach(p=>po.observe(p))}else light(3);
-
-/* 15-year rail */
-const rail=_P('va-rail'),bar=_P('va-bar');
-rail.innerHTML=D.story.map(s=>`<article class="tl-i">${s[3]?`<figure data-r="wipe"><img data-usf-img="${s[3]}" alt="${esc(s[4])}" loading="lazy"></figure>`:`<div class="tl-big" aria-hidden="true">${esc(s[0])}</div>`}<span class="tl-tag">${esc(s[0])}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></article>`).join('');
-const railP=()=>{const m=rail.scrollWidth-rail.clientWidth;bar.style.setProperty('--p',Math.max(.12,m>0?(rail.scrollLeft+rail.clientWidth)/rail.scrollWidth:1))};
-rail.addEventListener('scroll',()=>requestAnimationFrame(railP),{passive:true});railP();
-R.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:+b.dataset.rail*(rail.firstElementChild.offsetWidth+24),behavior:RM?'auto':'smooth'})));
-
-/* lessons: one at a time, photo crossfades, quote rises in */
-const ls=_P('va-ls');
-ls.innerHTML=`<div class="ls-img">${D.lessons.map(l=>`<img data-usf-img="${l[0]}" alt="" loading="lazy">`).join('')}</div>
- <div><span class="ls-no">Lesson <b id="va-ln">1</b> / ${D.lessons.length}</span><blockquote id="va-lq" aria-live="polite"><p class="en"></p><p class="th"></p></blockquote>
- <div class="rail-nav"><button type="button" class="rbtn" data-ls="-1" aria-label="บทเรียนก่อนหน้า">${ic('left')}</button><button type="button" class="rbtn" data-ls="1" aria-label="บทเรียนถัดไป">${ic('arrow')}</button></div></div>`;
-const lq=_P('va-lq'),limgs=ls.querySelectorAll('.ls-img img');let lcur=0;
-const lput=()=>{const l=D.lessons[lcur];lq.querySelector('.en').textContent=l[1];lq.querySelector('.th').textContent=l[2];_P('va-ln').textContent=lcur+1};
-const lshow=i=>{lcur=(i+D.lessons.length)%D.lessons.length;limgs.forEach((im,j)=>im.classList.toggle('on',j===lcur));
- if(RM||!lq.animate){lput();return}
- lq.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'}).onfinish=()=>{lput();
-  lq.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:850,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'})}};
-limgs[0].classList.add('on');lput();
-ls.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(b)lshow(lcur+ +b.dataset.ls)});
-let lx=null;ls.addEventListener('pointerdown',e=>lx=e.clientX);ls.addEventListener('pointerup',e=>{if(lx!==null&&Math.abs(e.clientX-lx)>50)lshow(lcur+(e.clientX<lx?1:-1));lx=null});
 
 /*@include _core.js*/
 }
