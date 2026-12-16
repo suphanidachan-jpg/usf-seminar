@@ -1,7 +1,7 @@
 <!-- ===== USF Sales Page · Variant C "The Equation" · วางทั้งก้อนใน Custom HTML/Javascript element
   IDEA: หลักสูตรนี้คือสมการ Goal + Habits + Time × Sales จึงให้สมการเป็นพระเอกของหน้า ตัวใหญ่ กดได้ และตอบสนองกับผู้อ่าน
   พื้นฟ้าเทาอ่อนของแบรนด์ บล็อกกรมท่าเป็นจังหวะ ภาพจริงทั้งหมดโทนกรมท่า
-  จุดเด่น: สมการยักษ์ที่ประกอบตัวเองตอนเปิดหน้า + ติ๊กปัญหาแล้วตัวในสมการสว่างขึ้นตาม + แท็บ 4 เสาหลัก -->
+  จุดเด่น: สมการยักษ์ที่ประกอบตัวเองตอนเปิดหน้า + ติ๊กปัญหาแล้วตัวในสมการสว่างขึ้นตาม + แท็บ 4 ตัวแปร -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -391,9 +391,9 @@
 <!-- PILLARS -->
 <section class="band white" id="formula">
   <div class="wrap">
-    <h2 data-r="mask">4 เสาหลักของสมการความสำเร็จ</h2>
+    <h2 data-r="mask">4 ตัวแปรของสมการความสำเร็จ</h2>
     <p class="lead" data-r>เนื้อหาหลักของหลักสูตร Ultimate Success Formula แบ่งเป็น 4 ส่วนที่ต่อยอดกัน และทักษะการขายคือตัวคูณของอีก 3 ตัว</p>
-    <div class="tabs" role="tablist" aria-label="4 เสาหลัก" id="vc-tabs" data-r><span class="ink" id="vc-ink" aria-hidden="true"></span></div>
+    <div class="tabs" role="tablist" aria-label="4 ตัวแปร" id="vc-tabs" data-r><span class="ink" id="vc-ink" aria-hidden="true"></span></div>
     <div class="panel" role="tabpanel" id="vc-panel" tabindex="0" data-r></div>
   </div>
 </section>
@@ -460,7 +460,7 @@
     <div class="offer">
       <div data-r>
         <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสด 5 ชั่วโมง</b> สมการความสำเร็จครบทั้ง 4 เสาหลัก</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span><b>คลาสสด 5 ชั่วโมง</b> สมการความสำเร็จครบทั้ง 4 ตัวแปร</span></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span><b>เรื่องเล่าเบื้องหลัง 7 บทเรียน</b> จาก 15 ปีที่ทำงานร่วมกับ Brian Tracy</span></li>
           <li><svg class="ic"><use href="#i-play"/></svg><span><b>ฟรี คลาสออนไลน์</b> บันทึกคลาสที่ชนะสอนร่วมกับอาจารย์ไบรอัน ไว้ทบทวนหลังจบงาน</span></li>
           <li><svg class="ic"><use href="#i-cal"/></svg><span>24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น.</span></li>
@@ -499,12 +499,9 @@
       <div class="uf"><label for="uf-prob">ปัญหาที่อยากปรึกษาวิทยากร (ถ้ามี)</label><textarea id="uf-prob" name="problem" rows="2"></textarea></div>
       <div class="uf"><label for="usf-promo">Promo Code <span style="color:#4b5565;font-weight:400">(ถ้ามี)</span></label><input id="usf-promo" name="code" type="text" autocapitalize="characters" placeholder="มีโค้ดใส่ที่นี่ (เว้นว่างได้)"></div>
 
-      <label class="uf-chk"><input type="checkbox" id="c-pdpa"><span>ข้าพเจ้ายินยอมให้ Chana Consultant Co., Ltd. เก็บ ใช้ และประมวลผลข้อมูลส่วนบุคคล เพื่อลงทะเบียนและติดต่อเรื่องสัมมนา ตาม พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) <span class="rq">*</span></span></label>
-      <label class="uf-chk"><input type="checkbox" id="c-copy"><span>ข้าพเจ้ารับทราบว่าเนื้อหา/เอกสาร/สื่อการสอนในสัมมนาเป็นลิขสิทธิ์ของบริษัท จะไม่บันทึกภาพ/เสียง/วิดีโอ หรือทำซ้ำ/เผยแพร่ โดยไม่ได้รับอนุญาต <span class="rq">*</span></span></label>
-      <label class="uf-chk"><input type="checkbox" id="c-media"><span>ยินยอมให้ถ่ายภาพ/บันทึกวิดีโอระหว่างงาน เพื่อประชาสัมพันธ์กิจกรรม (ไม่บังคับ)</span></label>
-
       <div id="usf-err" class="uf-err" role="alert"></div>
       <button type="button" class="btn" id="usf-check" style="margin-top:6px">ยืนยัน &amp; ดำเนินการต่อ</button>
+      <p style="font-size:12.5px;color:#8a97a5;text-align:center;margin:12px 0 0;line-height:1.5">การกดลงทะเบียนถือว่ายอมรับให้ Chana Consultant เก็บและใช้ข้อมูลเพื่อติดต่อเรื่องสัมมนา (PDPA) และรับทราบว่าเนื้อหาสัมมนาเป็นลิขสิทธิ์ของบริษัท</p>
     </form>
 
     <div id="usf-pay-panel" hidden style="margin-top:22px">
@@ -512,15 +509,7 @@
       <div class="amt" style="margin:2px 0"><span id="usf-price">9,950</span> <small>บาท</small></div>
       <div id="usf-msg" style="font-size:14px;color:#4D6883;margin-bottom:14px;min-height:1.1em"></div>
 
-      <label id="usf-inv-row" class="uf-chk" style="margin-bottom:10px"><input type="checkbox" id="usf-invoice"><span>ขอใบกำกับภาษี <span style="color:#4D6883;font-size:13px">(ราคารวมภาษี · +VAT 7% − หัก ณ ที่จ่าย 3%)</span></span></label>
-      <div id="usf-tax" hidden>
-        <div class="uf"><label for="tax-name">ชื่อบริษัท (ออกใบกำกับภาษี) <span class="rq">*</span></label><input id="tax-name" type="text"></div>
-        <div class="uf"><label for="tax-id">เลขประจำตัวผู้เสียภาษี 13 หลัก <span class="rq">*</span></label><input id="tax-id" type="text" inputmode="numeric" maxlength="13"></div>
-        <div class="uf"><label for="tax-addr">ที่อยู่สำหรับออกใบกำกับภาษี <span class="rq">*</span></label><textarea id="tax-addr" rows="2"></textarea></div>
-        <div class="uf"><label for="tax-branch">สำนักงานใหญ่ / สาขา <span class="rq">*</span></label><input id="tax-branch" type="text" placeholder="เช่น สำนักงานใหญ่ หรือ สาขา 00001"></div>
-      </div>
-
-      <p style="font-size:14px;color:#4b5565;margin:4px 0 14px">ชำระได้ทั้ง <b>โอนเงิน</b> และ <b>บัตรเครดิต/เดบิต</b> ในหน้าถัดไป อย่างปลอดภัย</p>
+      <p style="font-size:14px;color:#4b5565;margin:4px 0 14px">ชำระได้ทั้ง <b>โอนเงิน</b> และ <b>บัตรเครดิต/เดบิต</b> ในหน้าถัดไป อย่างปลอดภัย<br><span style="font-size:13px;color:#8a97a5">ต้องการใบกำกับภาษี? ชำระเงินเสร็จแล้วแจ้งทีมงานทาง LINE OA @chana.w ได้เลย</span></p>
       <div id="usf-pay-err" class="uf-err" role="alert"></div>
       <button type="button" class="btn" id="usf-paybtn">ยืนยันและชำระเงิน</button>
       <button type="button" class="back" id="usf-back">‹ กลับไปแก้ข้อมูล</button>
@@ -569,21 +558,31 @@ const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
 const D={
  /* [icon, English name, short term in the equation, Thai promise, points] */
  pillars:[
-  ["target","Goal Setting","Goal","เป้าหมายที่ชัดจนเขียนออกมาได้",["เป้าหมายดีต้องชัดและมีกรอบเวลา","วิธีจากหนังสือ Goals! ที่ชนะใช้จริงจนได้เจอ Brian Tracy ตัวจริง","ทั้งเป้าหมายชีวิตและงาน"]],
-  ["repeat","Success Habits","Habits","นิสัยและวินัยที่พาไปถึงผลลัพธ์",["สร้างนิสัยให้สอดคล้องกับเป้าหมาย","ความคิดในหัวกำหนดอนาคต จาก Maximum Achievement","ความสำเร็จเป็นทักษะ ฝึกได้เหมือนขี่จักรยาน"]],
-  ["timer","Time Management","Time","เวลาที่ใช้กับสิ่งที่สำคัญจริง",["จัดลำดับความสำคัญให้ถูกงาน","ลงมือทำงานสำคัญทันที แนวคิดจาก Eat That Frog","บริหารเวลาให้ได้ผล ไม่ใช่แค่ยุ่งขึ้น"]],
-  ["chat","Sales & Influence","Sales","สื่อสาร โน้มน้าว ปิดการขาย",["ธุรกิจทุกธุรกิจคือธุรกิจเกี่ยวกับคน","สื่อสารให้คนเห็นด้วย โน้มน้าวอย่างเข้าใจคน","ทักษะการขายคือตัวคูณผลลัพธ์ของอีก 3 เสา"]]],
- /* [pain, pillar index | -1 = all four | -2 = Chana's experience] */
- pains:[["ตั้งเป้าทุกปี แต่ไม่เคยถึง",0],["รู้ว่าควรทำอะไร แต่ทำไม่ต่อเนื่อง",1],["งานล้นมือ แต่เวลาไม่พอ",2],["สื่อสารแล้วไม่เกิด ปิดการขายไม่ได้",3],
-  ["เรียนมาเยอะ แต่ไม่เห็นผล",-1],["อยากเรียนจากคนที่ไปถึงแล้ว แต่ไม่มีโอกาสเข้าถึง",-2]],
+  ["target","Goal Setting","Goal","เป้าหมายที่ชัดจนเขียนออกมาได้",["ตั้งเป้าทุกปี แต่พอสิ้นปีไปไม่ถึงสักที","เป้าหมายอยู่แค่ในหัว ไม่ชัดพอจะลงมือ","มีหลายเป้าพร้อมกัน จนไม่เหลือแรงโฟกัส"]],
+  ["repeat","Success Habits","Habits","นิสัยและวินัยที่พาไปถึงผลลัพธ์",["เริ่มไฟแรง แต่ไม่กี่วันก็เลิกกลางคัน","รู้ว่าต้องทำ แต่ทำสม่ำเสมอไม่ได้","ความกลัวและความคิดลบคอยดึงให้อยู่ที่เดิม"]],
+  ["timer","Time Management","Time","เวลาที่ใช้กับสิ่งที่สำคัญจริง",["ยุ่งทั้งวัน แต่งานสำคัญไม่ขยับ","เวลาหมดไปกับเรื่องด่วนของคนอื่น","ผัดงานยาก ๆ จนกองสุมไม่จบ"]],
+  ["chat","Sales & Influence","Sales","สื่อสาร โน้มน้าว ปิดการขาย",["ของดีจริง แต่พูดแล้วลูกค้าไม่อิน","เจอข้อโต้แย้งทีไร ปิดการขายไม่ลง","สื่อสารไม่ตรงใจ คนเลยไม่ตัดสินใจ"]]],
+ /* [pain headline, pain detail, pillar index | -1 = all four | -2 = Chana's experience] */
+ pains:[
+  ["ตั้งเป้าทุกปี แต่ไม่เคยไปถึง","วางแผนมาดิบดี เห็นคนอื่นทำสำเร็จด้วยวิธีเดียวกัน แต่พอเป็นเราเองกลับไปไม่ถึงสักที",0],
+  ["รู้ว่าต้องทำอะไร แต่ทำได้ไม่กี่วันก็เลิก","เริ่มไฟแรงทุกครั้ง พองานประจำถาโถม วินัยก็หาย กลับไปอยู่ที่เดิม",1],
+  ["ยุ่งทั้งวัน แต่งานสำคัญไม่เคยขยับ","เวลาหมดไปกับเรื่องด่วนของคนอื่น จนไม่เหลือเวลาให้เป้าหมายของตัวเอง",2],
+  ["สื่อสารเท่าไร ลูกค้าก็ไม่ตัดสินใจ","ของดีจริง แต่พออธิบายแล้วคนไม่อิน ปิดการขายไม่ลง สุดท้ายหลุดมือไป",3],
+  ["เรียนมาหลายคอร์ส แต่ชีวิตยังเท่าเดิม","ความรู้เต็มหัว แต่ไม่รู้จะประกอบเป็นระบบที่ใช้ได้จริงยังไง",-1],
+  ["อยากเรียนจากคนที่ไปถึงแล้วจริงๆ","ไม่เอาแค่ทฤษฎี อยากได้คนที่เดินผ่านเส้นทางนี้มาก่อน มาย่อยให้ฟัง",-2]],
  lessons:[["l1","Goals!","ทุกอย่างเริ่มจากหนังสือเล่มเดียว"],["l2","Be Humble, Be Gentle.","ยิ่งอยู่สูง ยิ่งต้องถ่อมตัว"],["l3","Wisdom is like wine.","ประสบการณ์ยิ่งเก็บนาน ยิ่งมีค่า"],
   ["l4","Anyone can teach. Your own child is the hardest.","สอนใครก็สอนได้ แต่สอนลูกตัวเองยากที่สุด"],["l5","All businesses are people businesses.","ธุรกิจทุกธุรกิจ คือธุรกิจเกี่ยวกับคน"],
   ["l6","You become what you think about all the time.","ความคิดในหัวคุณ กำหนดอนาคตของคุณ"],["l7","Success is a learnable skill.","ความสำเร็จ เป็นทักษะที่ทุกคนเรียนรู้ได้"]],
  who:[["brief","เจ้าของธุรกิจและผู้ประกอบการ","ที่อยากพาธุรกิจไปถึงเป้าในปีหน้า"],["trend","คนทำงานขายและทีมขาย","ที่อยากสื่อสารและปิดการขายได้ดีขึ้น"],["lead","ผู้บริหารและหัวหน้าทีม","ที่อยากบริหารเวลาและจัดลำดับงานให้แม่นขึ้น"],
-  ["target","คนที่ตั้งเป้าทุกปีแต่ยังไม่ถึง","และอยากสร้างวินัยให้สม่ำเสมอ"],["heart","ผู้อ่านและแฟนของ Brian Tracy","ที่อยากระลึกถึงอาจารย์ร่วมกัน"],["grad","นักเรียนเก่าของ Chana Consultant","ที่อยากต่อยอดสิ่งที่เคยเรียนมา"]],
- faq:[["คลาสจัดวันไหน ที่ไหน?","วันที่ 24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น. ที่ Grande Centre Point Ploenchit"],["มีที่นั่งกี่ที่?","จำกัด 82 ที่นั่ง ตามอายุของอาจารย์ไบรอัน"],
-  ["ค่าเข้าร่วมเท่าไหร่ และได้อะไรบ้าง?","มูลค่าเพียง 9,950 บาท และรับคลาสออนไลน์เพิ่มฟรี"],["คลาสออนไลน์ที่แถมคืออะไร?","เป็นบันทึกคลาสที่ชนะเคยสอนร่วมกับอาจารย์ไบรอัน ให้ไปทบทวนได้หลังจบงาน"],
-  ["ลงทะเบียนหรือสอบถามเพิ่มเติมได้ที่ไหน?","LINE OA @chana.w หรืออีเมล info@chanaconsultant.com"]],
+  ["target","คนที่ตั้งเป้าทุกปีแต่ยังไม่ถึง","และอยากสร้างวินัยให้สม่ำเสมอ"],["heart","ผู้อ่านและแฟนคลับของ Brian Tracy","เพื่อฟังในสิ่งที่ Brian ไม่ได้สอนบน Stage"]],
+ faq:[
+  ["คลาสนี้เหมาะกับใคร?","เจ้าของธุรกิจ ผู้บริหาร ทีมขาย และคนที่ตั้งเป้าแล้วอยากไปให้ถึงจริง จะเคยเรียนกับอาจารย์ไบรอันมาก่อนหรือไม่ก็เข้าได้"],
+  ["จัดวันไหน ที่ไหน?","24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น. ที่ Grande Centre Point Ploenchit กรุงเทพฯ"],
+  ["มีที่นั่งกี่ที่?","จำกัด 82 ที่นั่ง เท่ากับอายุของอาจารย์ไบรอัน เต็มแล้วปิดรับทันที"],
+  ["ค่าเข้าร่วมเท่าไร ได้อะไรบ้าง?","9,950 บาท ได้คลาสสดครึ่งวันครบทั้ง 4 ตัวแปร และรับคลาสออนไลน์ที่ชนะสอนร่วมกับอาจารย์ไบรอันเพิ่มฟรี ไว้ทบทวนหลังจบงาน"],
+  ["จ่ายเงินยังไง ปลอดภัยไหม?","ชำระผ่านโอนเงินหรือบัตรเครดิต/เดบิต บนระบบ Stripe ที่ปลอดภัย จ่ายเสร็จรับลิงก์เข้ากลุ่มทันที"],
+  ["ขอใบกำกับภาษีได้ไหม?","ได้ครับ ลงทะเบียนและชำระเงินให้เรียบร้อยก่อน แล้วแจ้งขอใบกำกับภาษีกับทีมงานทาง LINE OA @chana.w"],
+  ["สอบถามเพิ่มเติมได้ที่ไหน?","LINE OA @chana.w หรืออีเมล info@chanaconsultant.com"]],
  /* 15 years, in order. Dates and names come from the event posters in /media; undated items carry no year on purpose */
  story:[
   ["ทุกปีที่อาจารย์มาเอเชีย","สอนคลาสคู่กันบนเวทีเดียว","ชนะเป็นทั้งพาร์ทเนอร์ทางธุรกิจ เมนเทอร์ และผู้ร่วมสอน ในคลาสที่อาจารย์ไบรอันมาเปิดในภูมิภาคนี้","l1","ภาพหมู่ผู้เข้าร่วมคลาส Brian Tracy International"],
@@ -630,7 +629,7 @@ _P('vc-marq').innerHTML=`<div class="row">${q}<div class="dup" aria-hidden="true
 /* ===== shared behaviour: lists, countdown, registration → Sheet → Stripe/LINE, motion ===== */
 const pe=_P('usf-pains'),tally=_P('usf-tally');
 if(pe){
- pe.innerHTML=D.pains.map((p,i)=>`<label class="pain" data-p="${p[1]}"><input type="checkbox" id="usf-p${i}"><span class="box"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span><b>${esc(p[0])}</b><small>คลาสนี้แก้ด้วย ${esc(painFix(p[1]))}</small></span></label>`).join('');
+ pe.innerHTML=D.pains.map((p,i)=>`<label class="pain" data-p="${p[2]}"><input type="checkbox" id="usf-p${i}"><span class="box"><svg viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span><span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></label>`).join('');
  pe.addEventListener('change',()=>{const n=pe.querySelectorAll('input:checked').length;
   tally.className='tally'+(n?' on':'');
   tally.innerHTML=n?`คุณติ๊กไป ${n} ข้อ ทุกข้อมีคำตอบอยู่ในสมการความสำเร็จ 4 ตัว <a href="#register">จองที่นั่งเลย</a>`:''});
@@ -665,15 +664,14 @@ function usfShow(w){ _P('usfForm').hidden=w!=='form'; _P('usf-pay-panel').hidden
 function usfErr(id,m){ var e=_P(id); e.textContent=m; e.className='uf-err'; void e.offsetWidth; e.className='uf-err on'; }
 function usfClr(id){ _P(id).className='uf-err'; }
 function usfPrice(){
- if(USF_TIER==='free'){ _P('usf-price').textContent='0'; _P('usf-inv-row').style.display='none'; _P('usf-tax').hidden=true;
+ if(USF_TIER==='free'){ _P('usf-price').textContent='0';
   _P('usf-msg').style.color='#176826'; _P('usf-msg').innerHTML='โค้ดนี้เข้าร่วม <b>ฟรี</b> — กดยืนยันลงทะเบียนได้เลย';
   _P('usf-paybtn').textContent='ยืนยันลงทะเบียน (ฟรี)'; return; }
- _P('usf-inv-row').style.display='flex';
- const vat=_P('usf-invoice').checked?'vat':'novat', row=USF_PRICE[USF_TIER][vat];
+ const row=USF_PRICE[USF_TIER].novat;
  _P('usf-price').textContent=row[0];
  _P('usf-paybtn').textContent='ยืนยันและชำระเงิน '+row[0]+' บาท';
  _P('usf-msg').style.color='#4D6883';
- _P('usf-msg').textContent=(USF_TIER==='promo'?'ราคาพิเศษจากโค้ด':'ราคาปกติ')+(_P('usf-invoice').checked?' (รวมภาษี)':'');
+ _P('usf-msg').textContent=(USF_TIER==='promo'?'ราคาพิเศษจากโค้ด':'ราคาปกติ');
 }
 
 /* ขั้น 1 : ตรวจข้อมูล + โค้ด → เปิด pay panel */
@@ -681,7 +679,6 @@ _P('usf-check').addEventListener('click',function(){
  usfClr('usf-err');
  if(!_V('name')||!_V('email')||!_V('tel')) return usfErr('usf-err','กรุณากรอก ชื่อ-นามสกุล, Email และ เบอร์โทร ให้ครบ');
  if(!/^\S+@\S+\.\S+$/.test(_V('email'))) return usfErr('usf-err','รูปแบบ Email ไม่ถูกต้อง');
- if(!_P('c-pdpa').checked||!_P('c-copy').checked) return usfErr('usf-err','กรุณายอมรับเงื่อนไข PDPA และลิขสิทธิ์ก่อนดำเนินการต่อ');
  const key=usfNorm(_V('code')), mapped=key?USF_CODES[key]:null;
  if(key&&!mapped) return usfErr('usf-err','ไม่พบโค้ด "'+key+'" — ตรวจสอบอีกครั้ง หรือเว้นว่างไว้');
  USF_TIER = mapped==='free'?'free':(mapped==='promo'?'promo':'full');
@@ -697,27 +694,18 @@ _P('usf-check').addEventListener('click',function(){
  }
  usfPrice(); usfShow('pay'); _go('usf-pay-panel');
 });
-_P('usf-invoice').addEventListener('change',function(){ _P('usf-tax').hidden=!this.checked; usfPrice(); });
 _P('usf-back').addEventListener('click',function(){ usfShow('form'); _go('usfForm'); });
 
 /* ขั้น 2 : บันทึกลงชีต → ไป Stripe (จ่าย) หรือ แสดง LINE (ฟรี) */
 _P('usf-paybtn').addEventListener('click',function(){
  usfClr('usf-pay-err');
- const inv=(USF_TIER!=='free'&&_P('usf-invoice').checked);
- var taxName='',taxId='',taxAddr='',taxBranch='';
- if(inv){
-  taxName=_P('tax-name').value.trim(); taxId=_P('tax-id').value.trim();
-  taxAddr=_P('tax-addr').value.trim(); taxBranch=_P('tax-branch').value.trim();
-  if(!taxName||!taxId||!taxAddr||!taxBranch) return usfErr('usf-pay-err','กรุณากรอกข้อมูลใบกำกับภาษีให้ครบ');
-  if(!/^\d{13}$/.test(taxId)) return usfErr('usf-pay-err','เลขผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก');
- }
  const key=usfNorm(_V('code'));
- const row = USF_TIER==='free'?["0",""]:USF_PRICE[USF_TIER][inv?'vat':'novat'];
+ const row = USF_TIER==='free'?["0",""]:USF_PRICE[USF_TIER].novat;
  const ref='SP_'+(key||'FULL')+'__USF__'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  const data={ name:_V('name'),nickname:_V('nickname'),email:_V('email'),tel:_V('tel'),line:_V('line'),
   company:_V('company'),position:_V('position'),problem:_V('problem'),code:key,price:row[0],
-  invoice:inv?'yes':'',taxName:taxName,taxId:taxId,taxAddr:taxAddr,taxBranch:taxBranch,ref:ref,
-  pdpa:'yes',copyright:'yes',media:_P('c-media').checked?'yes':'' };
+  invoice:'',taxName:'',taxId:'',taxAddr:'',taxBranch:'',ref:ref,
+  pdpa:'yes',copyright:'yes',media:'' };
  const btn=this; btn.disabled=true; btn.textContent='กำลังบันทึก...';
  fetch(USF_ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)}).catch(function(){}).finally(function(){
   if(USF_TIER==='free'){
