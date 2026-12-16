@@ -335,7 +335,7 @@
         <p class="sub" data-r style="--d:300ms">เรียน <b>สมการความสำเร็จ 4 ตัว</b> ที่ทุกคนเรียนรู้ได้ จากประสบการณ์ 15 ปีที่ชนะ วนิชพันธุ์ ทำงานร่วมกับ Brian Tracy</p>
         <div class="cta-row" data-r style="--d:450ms">
           <a class="btn" href="#register">จองที่นั่งของคุณ</a>
-          <span class="seat hg"><svg class="ic"><use href="#i-ticket"/></svg>จำกัด 82 ที่นั่ง ตามอายุของอาจารย์</span>
+          <span class="seat hg"><svg class="ic"><use href="#i-ticket"/></svg>ที่นั่งจำนวนจำกัด</span>
         </div>
       </div>
       <div class="stack" id="vb-stack" data-r="fade">
@@ -371,7 +371,7 @@
       <video data-usf-video="message" muted loop playsinline preload="auto" aria-label="Brian Tracy: You can learn anything you need to learn to achieve any goal you can set for yourselves"></video>
       <button type="button" class="sound" data-sound-for="message" aria-pressed="false"><svg class="ic when-muted"><use href="#i-vol"/></svg><svg class="ic when-sound"><use href="#i-mute"/></svg><span>ฟังเสียงอาจารย์</span></button>
     </figure>
-    <p data-r style="max-width:560px;margin:16px auto 0">24 ม.ค. 2570 ชนะจะส่งต่อหลักคิดนี้ในคลาสระลึกถึงอาจารย์ เปิดรับ 82 ที่นั่ง เท่ากับอายุของอาจารย์</p>
+    <p data-r style="max-width:560px;margin:16px auto 0">24 ม.ค. 2570 ชนะจะส่งต่อหลักคิดนี้ในคลาสระลึกถึงอาจารย์ เปิดรับที่นั่งจำนวนจำกัด</p>
   </div>
 </section>
 
@@ -436,7 +436,7 @@
         <div class="amt">9,950 <small>บาท</small></div>
         <div class="bonus hg"><svg class="ic"><use href="#i-gift"/></svg>รับคลาสออนไลน์เพิ่มฟรี</div>
         <a class="btn" href="#register">จองที่นั่งของคุณ</a>
-        <div class="seats hg"><svg class="ic" style="width:20px;height:20px"><use href="#i-ticket"/></svg>จำกัด 82 ที่นั่งเท่านั้น</div>
+        <div class="seats hg"><svg class="ic" style="width:20px;height:20px"><use href="#i-ticket"/></svg>ที่นั่งจำนวนจำกัด</div>
         <div data-usf-count aria-label="นับถอยหลังถึงวันงาน"></div>
       </div>
     </div>
@@ -505,7 +505,7 @@
   </div>
 </footer>
 
-<div class="sticky"><small><b>24 ม.ค. 2570</b> · 13.00 น.<br>จำกัด 82 ที่นั่ง</small><a class="btn" href="#register">จองที่นั่ง</a></div>
+<div class="sticky"><small><b>24 ม.ค. 2570</b> · 13.00 น.<br>ที่นั่งจำนวนจำกัด</small><a class="btn" href="#register">จองที่นั่ง</a></div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Event","name":"Ultimate Success Formula Seminar","description":"คลาสระลึกถึงอาจารย์ไบรอัน เทรซี่ เรียนสมการความสำเร็จ 4 ตัว Goal Setting, Success Habits, Time Management, Sales & Influence กับชนะ วนิชพันธุ์",
@@ -542,8 +542,8 @@ const D={
  faq:[
   ["คลาสนี้เหมาะกับใคร?","เจ้าของธุรกิจ ผู้บริหาร ทีมขาย และคนที่ตั้งเป้าแล้วอยากไปให้ถึงจริง จะเคยเรียนกับอาจารย์ไบรอันมาก่อนหรือไม่ก็เข้าได้"],
   ["จัดวันไหน ที่ไหน?","24 ม.ค. 2570 (24 JAN 2027) เวลา 13.00–18.00 น. ที่ Grande Centre Point Ploenchit กรุงเทพฯ"],
-  ["มีที่นั่งกี่ที่?","จำกัด 82 ที่นั่ง เท่ากับอายุของอาจารย์ไบรอัน เต็มแล้วปิดรับทันที"],
-  ["ค่าเข้าร่วมเท่าไร ได้อะไรบ้าง?","9,950 บาท ได้คลาสสดครึ่งวันครบทั้ง 4 ตัวแปร และรับคลาสออนไลน์ที่ชนะสอนร่วมกับอาจารย์ไบรอันเพิ่มฟรี ไว้ทบทวนหลังจบงาน"],
+  ["มีที่นั่งกี่ที่?","ที่นั่งจำนวนจำกัด เต็มแล้วปิดรับทันที จองก่อนมีสิทธิ์ก่อน"],
+  ["ค่าเข้าร่วมเท่าไร ได้อะไรบ้าง?","9,950 บาท ได้คลาสสดครึ่งวันครบทั้ง 4 ตัวแปร และรับฟรีคลาสออนไลน์ที่ชนะสอนร่วมกับอาจารย์ไบรอัน ทบทวนได้ 1 ปี"],
   ["จ่ายเงินยังไง ปลอดภัยไหม?","ชำระผ่านโอนเงินหรือบัตรเครดิต/เดบิต บนระบบ Stripe ที่ปลอดภัย จ่ายเสร็จรับลิงก์เข้ากลุ่มทันที"],
   ["ขอใบกำกับภาษีได้ไหม?","ได้ครับ ลงทะเบียนและชำระเงินให้เรียบร้อยก่อน แล้วแจ้งขอใบกำกับภาษีกับทีมงานทาง LINE OA @chana.w"],
   ["สอบถามเพิ่มเติมได้ที่ไหน?","LINE OA @chana.w หรืออีเมล info@chanaconsultant.com"]],
@@ -554,7 +554,7 @@ const D={
   ["2020","Ultimate Success Formula ฉบับออนไลน์","ชนะและอาจารย์ไบรอันสอนร่วมกันแบบออนไลน์ บันทึกคลาสนี้คือของแถมที่คุณจะได้รับ","l7","คลาสออนไลน์ที่ชนะสอนร่วมกับอาจารย์ไบรอัน"],
   ["หนังสือ","Success Formula ออกจากถ้ำนั้นซะ","หนังสือที่ชนะเขียนร่วม และเซ็นส่งต่อให้ผู้อ่านด้วยประโยค Be Your Best!","books","หนังสือ Success Formula พร้อมลายเซ็นของชนะ"],
   ["2026","การจากไปของอาจารย์ไบรอัน เทรซี่","1944–2026 ทิ้งหลักคิดไว้ว่า ความสำเร็จเป็นทักษะที่ทุกคนเรียนรู้ได้","memorial","In loving memory Brian Tracy 1944–2026"],
-  ["24 ม.ค. 2570","คลาสระลึกถึงอาจารย์","Ultimate Success Formula Seminar เปิดรับ 82 ที่นั่ง เท่ากับอายุของอาจารย์","",""]]
+  ["24 ม.ค. 2570","คลาสระลึกถึงอาจารย์","Ultimate Success Formula Seminar เปิดรับที่นั่งจำนวนจำกัด","",""]]
 };
 const painFix=p=>p>=0?D.pillars[p][1]:(p===-1?"สมการความสำเร็จทั้ง 4 ตัว":"ประสบการณ์ 15 ปีจากชนะ");
 const _P=id=>document.getElementById(id);
