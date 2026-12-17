@@ -27,7 +27,7 @@ var GHL_TAG         = 'usf';
 /* โค้ดฟรี + โควตา (null = ไม่จำกัด) — ให้ตรงกับหน้าขาย */
 var FREE_CODES  = { 'CHANA': null, 'FAI': null };
 /* โค้ดลดราคา (ไว้ validate ฝั่ง server เผื่ออยาก) */
-var PROMO_CODES = { 'CHANA50%':1, 'FAI50%':1, 'GAM50%':1, 'PINK50%':1 };
+var PROMO_CODES = { 'CHANA50%':1, 'FAI50%':1, 'GAM50%':1, 'PINK50%':1, 'MEETC':1, 'GIFT':1 };
 
 /* คอลัมน์ (1-based) — ให้ตรงกับหัวตารางแถว 1 */
 var COL = {

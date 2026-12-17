@@ -8,8 +8,8 @@ The person picks a version by name. Match what they say to a row:
 
 | Version | They may say | Source | Look |
 |---|---|---|---|
-| Live | เดิม, ตัวจริง, original, live | `src/salespage.html` | The page in production today |
-| A · Stage | A, เวที, stage, dark, สีเข้ม | `src/variants/a-stage.html` | Dark navy. Hero is the standing-ovation clip under a spotlight. The equation lights term by term on scroll. 15-year rail, lesson carousel |
+| Original | เดิม, original | `src/salespage.html` | The first page. No longer on webinar.chanaconsultant.com |
+| A · Stage | A, เวที, stage, dark, สีเข้ม, ตัวจริง, live | `src/variants/a-stage.html` | **The page in production** (seen live in the Dec 2026 review). Dark navy. Hero is the standing-ovation clip under a spotlight. The equation lights term by term on scroll. 15-year rail, lesson carousel |
 | B · Archive | B, บันทึก, archive, timeline, สีสว่าง | `src/variants/b-archive.html` | Light warm. Stacked B&W prints that shuffle. Scroll-filled vertical timeline. Offer styled as a seat ticket |
 | C · Equation | C, สมการ, equation | `src/variants/c-equation.html` | Light blue-grey. Giant clickable Goal + Habits + Time × Sales. Ticking a pain lights its term. 4-pillar tabs, lessons marquee |
 
@@ -44,6 +44,8 @@ Variant paste files are 2–2.7 MB because the clips are embedded. Solid's size 
 ## Payment settings live in two places
 
 `USF_ENDPOINT`, `USF_LINE`, `USF_PRICE` and `USF_CODES` are defined in both `src/salespage.html` and `src/variants/_core.js`, with identical values. Change both in the same edit, then rebuild. Free codes must also match `FREE_CODES` in `src/USF_AppsScript.gs`.
+
+Exception: the 5,950 `special` tier is only in `_core.js`. The original page still asks for VAT links, and none exist at 5,950. A code mapped to a tier whose Stripe link is empty is refused with an inline error, so a code can be added before its link without sending anyone to a broken checkout.
 
 ## What the variants added
 
