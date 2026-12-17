@@ -59,7 +59,7 @@ dist/                      ← ไฟล์ "พร้อมวาง" Solid (�
 | `USF_ENDPOINT` | URL ของ Apps Script (`.../exec`) ที่ฟอร์มส่งข้อมูลไป |
 | `USF_LINE` | ลิงก์กลุ่ม LINE OpenChat (สำหรับคนจ่าย/โค้ดฟรี) |
 | `USF_PRICE` | 4 ลิงก์ Stripe + ราคา (ปกติ/รวมภาษี × เต็ม/โปร) |
-| `USF_CODES` | โปรโมโค้ด: `free` = ฟรี, `promo` = ราคาโปร |
+| `USF_CODES` | โปรโมโค้ด: `free` = ฟรี, `promo` = 4,950, `special` = 5,950 (เฉพาะ `_core.js` · ต้องใส่ลิงก์ Stripe ราคา 5,950 ใน `USF_PRICE.special` ก่อน โค้ดถึงจะใช้ได้) |
 
 ใน `src/USF_AppsScript.gs`:
 

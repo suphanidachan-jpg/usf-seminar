@@ -1,12 +1,14 @@
-<!--@media arrival message handover dinner1 dinner2-->
+<!--@media arrival message handover dinner1 memorial stage cover_goals cover_frog cover_time-->
 <!-- ===== USF Sales Page · Variant A "The Stage" · วางทั้งก้อนใน Custom HTML/Javascript element
   IDEA: ห้องสัมมนาที่ไฟเพิ่งเปิด สปอตไลต์ฉายลงบนฟุตเทจจริงตอนอาจารย์ไบรอันเดินเข้าห้องและทั้งห้องลุกขึ้นปรบมือ
   สีกรมท่าลึกของแบรนด์เป็นพื้นทั้งหน้า ตัวหนังสือบาง ใหญ่ สงบ แบบงานระลึกถึง
   จุดเด่น: สปอตไลต์เปิดฉากตอนโหลด + สมการ 4 ตัวที่สว่างขึ้นทีละตัวตามการเลื่อน -->
 <!--@include _base.html-->
 <style>
-.usf.va{--ink:#fff;--text:#C9D4E2;--mute:#93A5BB;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.035);--acc:#fff;--on-acc:#00274E;--soft:rgba(255,255,255,.08);
+.usf.va{--ink:#fff;--text:#C9D4E2;--mute:#93A5BB;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.035);--acc:#fff;--on-acc:#00274E;--soft:rgba(255,255,255,.08);--cta:#C8102E;
   background:var(--deep);color:var(--text)}
+/* every booking button (href=#register) takes the one CTA red; form/payment buttons are <button>s and stay navy */
+.usf.va a.btn[href="#register"]{--acc:var(--cta);--on-acc:#fff;background:var(--acc);color:var(--on-acc)}
 .usf.va .light{--ink:var(--navy);--text:#1F2937;--mute:#4b5565;--line:var(--n15);--card:#fff;--acc:var(--navy);--on-acc:#fff;--soft:var(--lbg);background:var(--warm);color:var(--text)}
 .usf.va h2{font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.25}
 .usf.va .lead{color:var(--mute);font-size:18px;max-width:560px;margin-top:20px}
@@ -59,11 +61,28 @@
 .usf.va .pl{min-height:56vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px);border-radius:24px;background:var(--card);border:1px solid var(--line);transition:border-color .6s}
 .usf.va .pl.now{border-color:rgba(255,255,255,.34)}
 .usf.va .pl-term{display:none}
-.usf.va .pl-en{display:block;font:500 15px "Poppins",sans-serif;color:var(--n40);margin:22px 0 4px}
-.usf.va .pl h3{color:#fff;font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.35;margin-bottom:16px}
-.usf.va .pl ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--text)}
-.usf.va .pl li{position:relative;padding-left:22px}
-.usf.va .pl li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:1px;background:var(--n40)}
+.usf.va .pl h3{color:#fff;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.25;margin:22px 0 14px}
+.usf.va .pl-pain{color:var(--text);margin:0 0 24px}
+.usf.va .pl-get{font-size:14px;color:var(--n40);margin:0 0 10px}
+.usf.va .pl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.usf.va .pl li{display:inline-flex;align-items:center;gap:6px;padding:7px 15px 7px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font-size:15px;line-height:1.4}
+.usf.va .pl li .ic{width:18px;height:18px;color:var(--n40)}
+
+/* Brian Tracy, before the formula: big name, big portrait, three covers */
+.usf.va .bt-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}
+.usf.va .bt-photo{margin:0;border-radius:24px;--rad:24px;overflow:hidden;background:var(--navy)}
+.usf.va .bt-photo img{width:100%;aspect-ratio:680/770;object-fit:cover}
+.usf.va .bt-name{font:300 clamp(52px,8vw,112px)/1.02 "Poppins",sans-serif;color:#fff;margin-bottom:16px}
+.usf.va .bt-role{font-size:clamp(20px,2vw,26px);line-height:1.45;color:#fff;margin-bottom:18px}
+.usf.va .books-h{color:#fff;font-weight:400;font-size:clamp(22px,2.2vw,30px);margin-top:clamp(48px,7vw,90px)}
+.usf.va .books{list-style:none;margin:28px 0 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px)}
+.usf.va .books b{display:block;color:#fff;font:500 clamp(15px,1.6vw,19px)/1.3 "Poppins",sans-serif;margin-top:16px}
+.usf.va .books li>span{display:block;font-size:15px;line-height:1.5;color:var(--mute);margin-top:4px}
+/* cover: a typographic stand-in until assets/cover_*.jpg exists and its key is on the @media line, then the image covers it */
+.usf.va .cover{position:relative;margin:0;aspect-ratio:2/3;border-radius:6px 14px 14px 6px;overflow:hidden;display:grid;place-items:center;padding:8px;text-align:center;
+  background:linear-gradient(150deg,#16416d,var(--navy) 65%);border:1px solid var(--line);box-shadow:0 30px 60px -30px #000;font:600 clamp(12px,2.6vw,32px)/1.15 "Poppins",sans-serif;color:#fff}
+.usf.va .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.usf.va .cover img:not([src]){display:none}
 
 /* 15 years, one rail */
 .usf.va .tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -132,7 +151,8 @@
 
 @media(max-width:1020px){.usf.va .offer{grid-template-columns:1fr 1fr}.usf.va .handover{grid-column:1/-1}}
 @media(max-width:860px){
-  .usf.va .two,.usf.va .eq-grid,.usf.va .off-grid,.usf.va .ls{grid-template-columns:1fr}
+  .usf.va .two,.usf.va .eq-grid,.usf.va .off-grid,.usf.va .ls,.usf.va .bt-grid{grid-template-columns:1fr}
+  .usf.va .books li>span{font-size:13.5px}
   .usf.va .eq-side{position:static}
   .usf.va .eq{display:flex;flex-wrap:wrap;gap:0 .4em;font-size:clamp(30px,8vw,44px)}
   .usf.va .eq li{color:#fff}.usf.va .eq .eq-res{color:var(--n40)}
@@ -194,7 +214,30 @@
       <div class="tally" id="usf-tally" aria-live="polite"></div>
     </div>
   </div>
-  <div class="wrap" style="text-align:center;padding-top:30px"><a class="btn light" href="#register" data-r>ทุกข้อที่คุณติ๊ก มีคำตอบในคลาสนี้ — จองที่นั่งเลย</a></div>
+  <div class="wrap" style="text-align:center;padding-top:30px"><a class="btn light" href="#register" data-r><span>ทุกข้อที่คุณติ๊ก <span style="white-space:nowrap">มีคำตอบในคลาสนี้</span><br><span style="white-space:nowrap">จองที่นั่งเลย</span></span></a></div>
+</section>
+
+<!-- BRIAN TRACY -->
+<!-- DRAFT: review copy (bio, book list, book blurbs). Cover images: assets/cover_goals|cover_frog|cover_time.jpg, keys on the @media line (use _ not -, each key becomes a JS name) -->
+<section class="band">
+  <div class="wrap bt-grid">
+    <figure class="bt-photo" data-r="wipe"><img data-usf-img="memorial" alt="Brian Tracy (1944–2026)" loading="lazy" width="680" height="770"></figure>
+    <div>
+      <p class="kick" data-r="fade">ผู้วางหลักคิดของคลาสนี้</p>
+      <h2 class="bt-name" data-r="mask">Brian Tracy</h2>
+      <p class="bt-role" data-r>นักเขียนและวิทยากรด้านความสำเร็จ<span class="ph">ระดับโลก</span></p>
+      <p data-r>ผู้ก่อตั้ง Brian Tracy International เขียนหนังสือกว่า 70 เล่ม แปลเป็นภาษาต่าง ๆ หลายสิบภาษา และใช้ชีวิตสอนคนทั่วโลกด้วยหลักคิดเดียว คือ ความสำเร็จเป็นทักษะที่ทุกคนเรียนรู้ได้</p>
+      <blockquote data-r="mask" style="margin-top:28px">"อยากประสบความสำเร็จ ก็ต้องเรียนรู้จากคนที่ประสบความสำเร็จ แล้วทำตามที่เขาทำซะ"<cite>Brian Tracy</cite></blockquote>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3 class="books-h" data-r>หนังสือของอาจารย์ที่เปลี่ยนชีวิตคนทั่วโลก</h3>
+    <ul class="books" data-r="stagger">
+      <li><figure class="cover"><img data-usf-img="cover_goals" alt="ปกหนังสือ Goals! ของ Brian Tracy" loading="lazy"><span aria-hidden="true">Goals!</span></figure><b>Goals!</b><span>ตั้งเป้าหมายให้ชัด แล้วไปให้ถึง</span></li>
+      <li><figure class="cover"><img data-usf-img="cover_frog" alt="ปกหนังสือ Eat That Frog! ของ Brian Tracy" loading="lazy"><span aria-hidden="true">Eat That Frog!</span></figure><b>Eat That Frog!</b><span>กินกบตัวนั้นซะ ทำงานที่สำคัญที่สุดก่อน</span></li>
+      <li><figure class="cover"><img data-usf-img="cover_time" alt="ปกหนังสือ Time Management ของ Brian Tracy" loading="lazy"><span aria-hidden="true">Time Management</span></figure><b>Time Management</b><span>ใช้เวลากับสิ่งที่สร้างผลลัพธ์จริง</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- FORMULA -->
@@ -214,23 +257,25 @@
   <div class="wrap" style="text-align:center"><a class="btn light" href="#register" data-r>เริ่มเปลี่ยนผลลัพธ์ปีหน้า — จองที่นั่งของคุณ</a></div>
 </section>
 
-<!-- INSTRUCTORS -->
+<!-- INSTRUCTOR: Brian has his own section above, so this one is about Chana -->
+<!-- DRAFT: review copy (facts taken from chanaconsultant.com about/home pages) -->
 <section class="band">
   <div class="wrap off-grid">
     <div class="off-photos">
-      <figure class="p1" data-r="wipe"><img data-usf-img="dinner1" alt="ชนะ วนิชพันธุ์ กับ Brian Tracy" loading="lazy" width="1100" height="825"></figure>
-      <figure class="p2" data-r="wipe" style="--d:220ms"><img data-usf-img="dinner2" alt="Brian Tracy" loading="lazy" width="1100" height="825"></figure>
+      <figure class="p1" data-r="wipe"><img data-usf-img="stage" alt="ชนะ วนิชพันธุ์ บนเวที โดยมี Brian Tracy อยู่บนจอ" loading="lazy" width="1400" height="1050"></figure>
+      <figure class="p2" data-r="wipe" style="--d:220ms"><img data-usf-img="dinner1" alt="ชนะ วนิชพันธุ์ กับ Brian Tracy" loading="lazy" width="1100" height="825"></figure>
     </div>
     <div>
-      <h2 data-r="mask">ผู้สอน</h2>
-      <p data-r style="margin-top:16px">ผู้วางหลักคิด กับผู้ที่นำมาใช้จริงและสอนต่อในเมืองไทย <b style="color:#fff">ทำงานร่วมกันมากว่า 15 ปี</b></p>
+      <p class="kick" data-r="fade">ผู้สอน</p>
+      <h2 data-r="mask">ชนะ วนิชพันธุ์</h2>
+      <p data-r style="margin-top:16px">ศิษย์เอกของ Brian Tracy ผู้นำหลักคิดของอาจารย์มาใช้จริงและสอนต่อในเมืองไทย <b style="color:#fff">ทำงานเคียงข้างอาจารย์มากว่า 15 ปี</b></p>
       <ul class="creds" data-r="stagger" style="margin-top:26px">
-        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>Brian Tracy</b>นักเขียนและวิทยากรด้านความสำเร็จระดับโลก เจ้าของแนวคิดใน Goals!, Eat That Frog! และ Maximum Achievement</span></li>
-        <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ชนะ วนิชพันธุ์</b>ผู้ก่อตั้ง Chana Consultant ผู้เขียนร่วมหนังสือ Success Formula และผู้ร่วมออกแบบหลักสูตร Ultimate Success Formula</span></li>
-        <li><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ทำงานร่วมกันมากว่า 15 ปี</b>ในฐานะพาร์ทเนอร์ เมนเทอร์ และผู้ร่วมงาน นำหลักคิดของอาจารย์มาปรับใช้กับธุรกิจไทยจริง</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-award"/></svg></span><span><b>ศิษย์เอกของ Brian Tracy</b>ทุกครั้งที่อาจารย์มาเอเชีย ชนะคือคนที่ทำงานเคียงข้างอาจารย์เสมอ และจบ Mini MBA กับปริญญาเอกจาก Brian Tracy International</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-grad"/></svg></span><span><b>ผู้เชี่ยวชาญด้านวิทยาศาสตร์สมอง</b>นำศาสตร์สมอง (Neuroscience) มาประยุกต์ใช้กับธุรกิจและการขายจริง ผู้เขียนหนังสือ Neuro Selling ถอดรหัสการขาย</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>ที่ปรึกษาให้กับแบรนด์ชั้นนำ</b>ให้คำปรึกษาองค์กรกว่า 100 แห่งในกว่า 10 ประเทศ เช่น Mercedes-Benz, Sansiri, Coway และ MDRT Thailand</span></li>
+        <li><span class="icbox"><svg class="ic"><use href="#i-book"/></svg></span><span><b>ผู้เขียนร่วมหนังสือ Success Formula กับ Brian Tracy</b>ผู้ก่อตั้ง Chana Consultant และผู้ร่วมออกแบบหลักสูตร Ultimate Success Formula</span></li>
       </ul>
-      <blockquote data-r="mask" style="margin-top:28px">"อยากประสบความสำเร็จ ก็ต้องเรียนรู้จากคนที่ประสบความสำเร็จ แล้วทำตามที่เขาทำซะ"<cite>Brian Tracy</cite></blockquote>
-      <a class="btn light" href="#register" data-r style="margin-top:24px">เรียนตรงจากประสบการณ์จริง — ล็อกที่นั่งของคุณ</a>
+      <a class="btn light" href="#register" data-r style="margin-top:30px">เรียนตรงจากประสบการณ์จริง — ล็อกที่นั่งของคุณ</a>
     </div>
   </div>
 </section>
@@ -303,9 +348,15 @@
 /*@include _data.js*/
 
 /* equation + pillar panels */
+/* DRAFT: review copy. One card per pillar, in D.pillars order: [topic heading, the pain in a line or two, 3 things the class gives] */
+const cards=[
+ ["การตั้งเป้าหมาย","ปัญหาของคุณอาจอยู่ที่การตั้งเป้าหมาย ตั้งเป้าไว้ทุกปี แต่พอถึงเวลาลงมือ กลับทำให้เกิดขึ้นจริงไม่ได้",["เป้าหมายที่ชัด","แผนลงมือทำ","โฟกัสเป้าหลัก"]],
+ ["นิสัยและวินัย","คุณมีความตั้งใจที่ดี มีเป้าหมายที่ดี แต่กิจวัตรและวินัยในแต่ละวันอาจพาคุณไปไม่ถึง เพราะยังไม่สอดคล้องกับเป้าหมายที่ตั้งไว้",["นิสัยที่ตรงเป้า","วินัยที่สม่ำเสมอ","ชนะความกลัว"]],
+ ["การบริหารเวลา","คุณยุ่งทั้งวัน แต่งานที่สำคัญจริงกลับไม่ขยับ เพราะเวลาหมดไปกับเรื่องด่วนของคนอื่น",["ทำงานสำคัญก่อน","จัดลำดับความสำคัญ","เลิกผัดวันประกันพรุ่ง"]],
+ ["การขายและการโน้มน้าว","สินค้าหรือบริการของคุณดีจริง แต่พอสื่อสารออกไป ลูกค้ากลับไม่อินและไม่ตัดสินใจ ยอดขายจึงหลุดมือ",["สื่อสารให้ลูกค้าอิน","รับมือข้อโต้แย้ง","ปิดการขายอย่างมั่นใจ"]]];
 const ops=['','+','+','×'],eq=_P('va-eq'),pan=_P('va-panels');
 eq.innerHTML=D.pillars.map((p,i)=>`<li data-n="${i}"><i>${ops[i]}</i><span>${p[2]}</span></li>`).join('')+`<li class="eq-res"><i>=</i><span>Success</span></li>`;
-pan.innerHTML=D.pillars.map((p,i)=>`<article class="pl" data-n="${i}"><span class="pl-term" aria-hidden="true">${ops[i]} ${p[2]}</span><span class="icbox">${ic(p[0])}</span><span class="pl-en">${esc(p[1])}</span><h3>${esc(p[3])}</h3><ul>${p[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+pan.innerHTML=D.pillars.map((p,i)=>`<article class="pl" data-n="${i}"><span class="pl-term" aria-hidden="true">${ops[i]} ${p[2]}</span><span class="icbox">${ic(p[0])}</span><h3>${esc(cards[i][0])}</h3><p class="pl-pain">${esc(cards[i][1])}</p><p class="pl-get">สิ่งที่คุณจะได้จากคลาสนี้</p><ul>${cards[i][2].map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul></article>`).join('');
 const terms=[...eq.querySelectorAll('li[data-n]')],pls=[...pan.children];
 const light=n=>{terms.forEach(t=>{const k=+t.dataset.n;t.classList.toggle('on',k<=n);t.classList.toggle('now',k===n)});pls.forEach((p,k)=>p.classList.toggle('now',k===n));eq.classList.toggle('done',n===3)};
 if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)light(+e.target.dataset.n)}),{rootMargin:'-45% 0px -45% 0px'});pls.forEach(p=>po.observe(p))}else light(3);

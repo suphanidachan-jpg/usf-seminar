@@ -653,8 +653,11 @@ const USF_LINE="https://line.me/ti/g2/8q_Kmyt74PMFkw07B0m88GwXRLjN9dTz_iNm7Q?utm
 /* [ราคา, ลิงก์ Stripe] — novat = ราคาปกติ, vat = ขอใบกำกับ (รวมภาษี ×1.04) */
 const USF_PRICE={
  full:{ novat:["9,950","https://buy.stripe.com/6oU5kCcCv5NJ2cE6f0g360D"], vat:["10,348","https://buy.stripe.com/eVq5kCeKDcc718A8n8g360B"]},
- promo:{novat:["4,950","https://buy.stripe.com/9B6aEW6e70tp7wY6f0g360C"], vat:["5,148","https://buy.stripe.com/28E4gycCv2Bx9F6eLwg360E"]}};
-const USF_CODES={"CHANA":"free","FAI":"free","CHANA50%":"promo","FAI50%":"promo","GAM50%":"promo","PINK50%":"promo"};
+ promo:{novat:["4,950","https://buy.stripe.com/9B6aEW6e70tp7wY6f0g360C"], vat:["5,148","https://buy.stripe.com/28E4gycCv2Bx9F6eLwg360E"]},
+ /* 5,950: paste a Stripe Payment Link priced 5,950 here; while it is empty, codes mapped to "special" are refused */
+ special:{novat:["5,950",""]}};
+/* code → tier (free | promo | special). Add the 5,950 code as  "THECODE":"special"  */
+const USF_CODES={"CHANA":"free","FAI":"free","CHANA50%":"promo","FAI50%":"promo","GAM50%":"promo","PINK50%":"promo","MEETC":"promo","GIFT":"special"};
 const usfNorm=s=>(s||"").replace(/[\s​‌‍﻿]/g,"").toUpperCase();
 let USF_TIER="full";
 const _V=n=>_P('usfForm').elements[n].value.trim();
@@ -671,7 +674,7 @@ function usfPrice(){
  _P('usf-price').textContent=row[0];
  _P('usf-paybtn').textContent='ยืนยันและชำระเงิน '+row[0]+' บาท';
  _P('usf-msg').style.color='#4D6883';
- _P('usf-msg').textContent=(USF_TIER==='promo'?'ราคาพิเศษจากโค้ด':'ราคาปกติ');
+ _P('usf-msg').textContent=(USF_TIER==='full'?'ราคาปกติ':'ราคาพิเศษจากโค้ด');
 }
 
 /* ขั้น 1 : ตรวจข้อมูล + โค้ด → เปิด pay panel */
@@ -681,7 +684,9 @@ _P('usf-check').addEventListener('click',function(){
  if(!/^\S+@\S+\.\S+$/.test(_V('email'))) return usfErr('usf-err','รูปแบบ Email ไม่ถูกต้อง');
  const key=usfNorm(_V('code')), mapped=key?USF_CODES[key]:null;
  if(key&&!mapped) return usfErr('usf-err','ไม่พบโค้ด "'+key+'" — ตรวจสอบอีกครั้ง หรือเว้นว่างไว้');
- USF_TIER = mapped==='free'?'free':(mapped==='promo'?'promo':'full');
+ USF_TIER = mapped||'full';
+ const tier=USF_PRICE[USF_TIER];
+ if(USF_TIER!=='free'&&!(tier&&tier.novat[1])) return usfErr('usf-err','โค้ด "'+key+'" ยังไม่เปิดใช้งาน — ติดต่อทีมงานทาง LINE OA @chana.w หรือเว้นว่างไว้');
  const btn=this;
  if(USF_TIER==='free'){
   btn.disabled=true; btn.textContent='กำลังตรวจสอบสิทธิ์...';
