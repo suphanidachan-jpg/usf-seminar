@@ -355,10 +355,10 @@
     </div>
   </div>
   <ul class="facts" data-r="stagger" style="--d:1600ms">
-    <li><svg class="ic"><use href="#i-cal"/></svg><span><b>24 ม.ค. 2570</b>วันอาทิตย์ 24 JAN 2027</span></li>
-    <li><svg class="ic"><use href="#i-clock"/></svg><span><b>13.00–18.00 น.</b>คลาสสดครึ่งวัน</span></li>
-    <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Grande Centre Point</b>Ploenchit กรุงเทพฯ</span></li>
-    <li><svg class="ic"><use href="#i-gift"/></svg><span><b>ฟรีคลาสออนไลน์</b>ทบทวนได้ 1 ปี</span></li>
+    <li><svg class="ic"><use href="#i-cal"/></svg><span><b>วันอาทิตย์ 24 ม.ค. 2570</b></span></li>
+    <li><svg class="ic"><use href="#i-clock"/></svg><span><b>13.00–18.00 น.</b></span></li>
+    <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Grande Centre Point</b><b>Ploenchit</b></span></li>
+    <li><svg class="ic"><use href="#i-gift"/></svg><span><b>ฟรีคลาสออนไลน์</b><b>ทบทวนได้ 1 ปี</b></span></li>
   </ul>
 </section>
 
